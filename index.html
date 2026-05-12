@@ -1,0 +1,2980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APPSDAPPS — Font Style Guide</title>
+<meta name="description" content="Font Style Guide Builder by APPSDAPPS">
+<!-- Joan: optional JOAN.woff2 beside this file. Deploy: upload folder to Cloudflare Pages (no build). -->
+<style>
+  @font-face {
+    font-family: 'Joan';
+    src: url('JOAN.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+</style>
+<!-- Inter loaded from Google Fonts (requires internet connection) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0f14;
+    --ink-mid: #4a4a5a;
+    --ink-light: #8888a0;
+    --ink-faint: #c8c8d8;
+    --surface: #f6f6fb;
+    --white: #ffffff;
+    --panel: #ededf7;
+    --border: #e0e0ef;
+    --accent: #0d0d12;
+    --brand-purple: #8B5CF6;
+    --brand-cyan: #22D3EE;
+    --brand-mid: #5B8CF0;
+    --radius: 6px;
+    --sidebar: 310px;
+    --header-h: 64px;
+    --font-ui: 'Inter', sans-serif;
+    --shadow-sm: 0 1px 3px rgba(139,92,246,.08), 0 1px 2px rgba(0,0,0,.05);
+    --shadow: 0 4px 20px rgba(139,92,246,.12), 0 1px 6px rgba(0,0,0,.06);
+    --gradient: linear-gradient(135deg, #8B5CF6 0%, #5B8CF0 50%, #22D3EE 100%);
+    --gradient-subtle: linear-gradient(135deg, rgba(139,92,246,.12) 0%, rgba(34,211,238,.08) 100%);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { font-size: 14px; scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-ui);
+    background: var(--surface);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── TOP BAR ─────────────────────────────────────────────── */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    height: var(--header-h);
+    background: #06060a;
+    border-bottom: 1px solid rgba(139,92,246,.25);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px;
+    box-shadow: 0 2px 20px rgba(139,92,246,.2), 0 1px 0 rgba(34,211,238,.1);
+  }
+  .topbar-left { display: flex; align-items: center; gap: 16px; }
+  .topbar-logo {
+    font-size: 16px; font-weight: 700; letter-spacing: -.01em;
+    display: flex; align-items: center; gap: 10px;
+    background: var(--gradient);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .topbar-logo-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    overflow: hidden; flex-shrink: 0;
+    box-shadow: 0 0 0 1px rgba(139,92,246,.4), 0 2px 8px rgba(139,92,246,.3);
+  }
+  .topbar-logo-icon img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .topbar-subtitle { font-size: 11px; color: rgba(139,92,246,.6); letter-spacing: .06em; text-transform: uppercase; margin-top: 2px; }
+  .topbar-right { display: flex; align-items: center; gap: 10px; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 8px 16px; border-radius: var(--radius);
+    font-family: var(--font-ui); font-size: 12px; font-weight: 600;
+    letter-spacing: .04em; text-transform: uppercase;
+    cursor: pointer; border: none; transition: all .18s ease;
+    text-decoration: none;
+  }
+  .btn-primary { background: var(--gradient); color: #fff; border: none; }
+  .btn-primary:hover { opacity: .9; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(139,92,246,.45); }
+  .btn-ghost { background: rgba(139,92,246,.12); color: rgba(200,180,255,.9); border: 1px solid rgba(139,92,246,.3); }
+  .btn-ghost:hover { background: rgba(139,92,246,.22); border-color: rgba(139,92,246,.5); }
+  .btn-dark { background: var(--accent); color: #fff; }
+  .btn-dark:hover { background: #1a1a2e; }
+
+  .save-indicator {
+    font-size: 11px; color: rgba(139,92,246,.5); letter-spacing: .03em;
+    display: flex; align-items: center; gap: 5px;
+    transition: color .3s;
+  }
+  .save-indicator.saved { color: #22D3EE; }
+  .save-indicator svg { width: 12px; height: 12px; }
+
+  /* ── LAYOUT ──────────────────────────────────────────────── */
+  .layout {
+    margin-top: var(--header-h);
+    display: flex;
+    min-height: calc(100vh - var(--header-h));
+  }
+
+  /* ── SIDEBAR ─────────────────────────────────────────────── */
+  .sidebar {
+    width: var(--sidebar);
+    flex-shrink: 0;
+    background: var(--white);
+    border-right: 1px solid rgba(139,92,246,.15);
+    overflow-y: auto;
+    position: sticky;
+    top: var(--header-h);
+    height: calc(100vh - var(--header-h));
+  }
+  .sidebar-nav {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 20px; font-size: 12px; font-weight: 500;
+    color: var(--ink-mid); cursor: pointer;
+    border-left: 2px solid transparent;
+    transition: all .15s;
+    letter-spacing: .02em;
+  }
+  .nav-item:hover { color: var(--brand-purple); background: rgba(139,92,246,.05); }
+  .nav-item.active { color: var(--brand-purple); border-left-color: var(--brand-purple); background: rgba(139,92,246,.07); font-weight: 600; }
+  .nav-item svg { width: 14px; height: 14px; flex-shrink: 0; opacity: .6; }
+
+  /* ── CONFIG PANELS ───────────────────────────────────────── */
+  .config-panel { padding: 20px; }
+  .config-section { display: none; }
+  .config-section.active { display: block; }
+
+  .config-title {
+    font-size: 13px; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase;
+    background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 16px; padding-bottom: 8px;
+    border-bottom: 1px solid rgba(139,92,246,.2);
+  }
+  .config-group { margin-bottom: 14px; }
+  .config-group label {
+    display: block; font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .06em;
+    color: var(--ink-light); margin-bottom: 5px;
+  }
+
+  .cfg-input, .cfg-select {
+    width: 100%; padding: 7px 10px;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    font-family: var(--font-ui); font-size: 12px; color: var(--ink);
+    background: var(--white); outline: none;
+    transition: border-color .15s;
+  }
+  .cfg-input:focus, .cfg-select:focus { border-color: var(--brand-purple); box-shadow: 0 0 0 3px rgba(139,92,246,.1); }
+  .cfg-input[type="number"] { width: 80px; }
+
+  .cfg-range-wrap { display: flex; align-items: center; gap: 10px; }
+  .cfg-range {
+    flex: 1; -webkit-appearance: none; appearance: none;
+    height: 4px; background: linear-gradient(90deg, rgba(139,92,246,.2), rgba(34,211,238,.1)); border-radius: 2px; outline: none;
+    cursor: pointer;
+  }
+  .cfg-range::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--brand-purple); cursor: pointer;
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 1px rgba(0,0,0,.15);
+  }
+  .cfg-range-val {
+    font-size: 11px; font-weight: 700; color: var(--ink-mid);
+    min-width: 32px; text-align: right;
+  }
+
+  .cfg-check-group { display: flex; align-items: center; gap: 8px; }
+  .cfg-check {
+    width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer;
+  }
+  .cfg-check-group span { font-size: 12px; color: var(--ink-mid); }
+
+  .cfg-color-wrap { display: flex; align-items: center; gap: 8px; }
+  .cfg-color {
+    width: 32px; height: 32px; border-radius: 4px;
+    border: 1px solid var(--border); padding: 2px;
+    cursor: pointer; background: none;
+  }
+  .cfg-color-text {
+    flex: 1; padding: 6px 10px;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    font-family: monospace; font-size: 11px; color: var(--ink-mid);
+    background: var(--white); outline: none;
+  }
+
+  .cfg-textarea {
+    width: 100%; padding: 7px 10px;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    font-family: var(--font-ui); font-size: 12px; color: var(--ink);
+    background: var(--white); outline: none; resize: vertical; min-height: 68px;
+    transition: border-color .15s; line-height: 1.5;
+  }
+  .cfg-textarea:focus { border-color: var(--brand-purple); box-shadow: 0 0 0 3px rgba(139,92,246,.1); }
+
+  .cfg-hint { font-size: 10.5px; color: var(--ink-light); margin-top: 4px; line-height: 1.4; }
+
+  .cfg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .cfg-separator {
+    font-size: 9px; font-weight: 800; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--brand-purple);
+    margin: 18px 0 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .cfg-separator::after { content:''; flex:1; height:1px; background: linear-gradient(90deg, rgba(139,92,246,.3), rgba(34,211,238,.1)); }
+
+  /* ── MAIN PREVIEW ────────────────────────────────────────── */
+  .main { flex: 1; overflow-y: auto; padding: 32px 40px 60px; }
+
+  .section-header {
+    display: flex; align-items: center; gap: 14px;
+    margin: 40px 0 20px; padding-bottom: 12px;
+    border-bottom: 2px solid transparent;
+    border-image: var(--gradient) 1;
+  }
+  .section-header:first-child { margin-top: 0; }
+  .section-title { font-size: 18px; font-weight: 700; letter-spacing: -.02em; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .section-number {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--gradient); color: #fff;
+    font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+
+  .el-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 8px; margin-bottom: 12px;
+    overflow: hidden; box-shadow: var(--shadow-sm);
+    transition: box-shadow .2s;
+  }
+  .el-card:hover { box-shadow: 0 4px 20px rgba(139,92,246,.15), 0 1px 6px rgba(0,0,0,.06); border-color: rgba(139,92,246,.25); }
+
+  .el-card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px; background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer; user-select: none; transition: background .15s;
+  }
+  .el-card-header:hover { background: rgba(139,92,246,.06); }
+  .el-card-tag {
+    font-size: 10px; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--ink-mid);
+    font-family: monospace;
+  }
+  .el-card-meta { font-size: 10px; color: var(--ink-light); font-family: monospace; }
+  .el-card-toggle { font-size: 10px; color: rgba(139,92,246,.4); }
+
+  .el-card-body { display: grid; grid-template-columns: 1fr 240px; }
+  .el-preview {
+    padding: 24px 28px; min-height: 80px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .el-info {
+    border-left: 1px solid var(--border);
+    padding: 16px 18px; background: var(--panel);
+  }
+  .el-info-label {
+    font-size: 9px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .09em; color: var(--brand-purple); margin-bottom: 6px;
+    opacity: .8;
+  }
+  .el-info-desc { font-size: 11.5px; color: var(--ink-mid); line-height: 1.55; }
+
+  /* Mobile preview row for headings */
+  .el-preview-mob-row {
+    margin-top: 12px; padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .el-preview-mob-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-bottom: 6px;
+  }
+  .pill { font-size: 8px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+    padding: 2px 7px; border-radius: 3px; }
+  .pill-d { background: #e8f0fe; color: #3367d6; }
+  .pill-m { background: #fce8e6; color: #c5221f; }
+  .pill-size { font-size: 10px; color: var(--ink-faint); font-family: monospace; }
+
+  /* ── SPEC STRIP (full config readout under every card) ───── */
+  .el-specs {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border);
+    background: #fbfbfd;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    align-items: center;
+  }
+  .spec {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px 4px 7px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-family: 'Inter', sans-serif;
+    font-size: 10.5px;
+    line-height: 1;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .spec b {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-size: 9px;
+    color: var(--brand-purple);
+  }
+  .spec code {
+    font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .spec.spec-swatch::before {
+    content: '';
+    width: 10px; height: 10px; border-radius: 2px;
+    border: 1px solid rgba(0,0,0,.08);
+    background: var(--swatch, #fff);
+    display: inline-block;
+  }
+  .el-card-body { position: relative; }
+
+  /* ── BUTTON CARD ─────────────────────────────────────────── */
+  .btn-preview-wrap { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .btn-specs { font-size: 10px; color: var(--ink-light); font-family: monospace; line-height: 1.7; }
+
+  /* ── PRICE CARD ──────────────────────────────────────────── */
+  .price-preview-wrap { display: flex; align-items: center; gap: 12px; }
+
+  /* ── STORE INFO CARD ─────────────────────────────────────── */
+  .store-card {
+    background: var(--white); border-radius: 8px;
+    padding: 20px; margin-bottom: 24px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    background: linear-gradient(135deg, #06060a 0%, #0f0820 100%);
+    border: 1px solid rgba(139,92,246,.3);
+    box-shadow: 0 4px 24px rgba(139,92,246,.2);
+  }
+
+  /* ── BLOCKS MANAGEMENT ───────────────────────────────────── */
+  .blocks-list { margin-bottom: 12px; }
+  .block-item {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 10px 12px;
+    margin-bottom: 8px; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background .15s;
+  }
+  .block-item:hover { background: #ede9e0; }
+  .block-item.active { background: rgba(139,92,246,.07); border-color: var(--brand-purple); }
+  .block-item-name { font-size: 12px; font-weight: 600; }
+  .block-item-type { font-size: 10px; color: var(--ink-light); text-transform: uppercase; letter-spacing: .05em; }
+  .block-actions { display: flex; gap: 6px; }
+  .block-del {
+    width: 22px; height: 22px; border-radius: 4px;
+    background: none; border: 1px solid var(--ink-faint);
+    color: var(--ink-light); cursor: pointer; font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .15s;
+  }
+  .block-del:hover { background: #fee; border-color: #f99; color: #c33; }
+  .add-block-btn {
+    width: 100%; padding: 8px; background: none;
+    border: 1px dashed var(--border); border-radius: var(--radius);
+    font-family: var(--font-ui); font-size: 11px; font-weight: 600;
+    color: var(--ink-light); cursor: pointer; letter-spacing: .04em;
+    text-transform: uppercase; transition: all .15s;
+  }
+  .add-block-btn:hover { border-color: var(--brand-purple); color: var(--brand-purple); background: rgba(139,92,246,.06); }
+
+  .block-edit-panel {
+    background: rgba(139,92,246,.05); border: 1px solid rgba(139,92,246,.2);
+    border-radius: var(--radius); padding: 14px; margin-top: 10px;
+    display: none;
+  }
+  .block-edit-panel.open { display: block; }
+
+  /* ── BADGE PREVIEW ───────────────────────────────────────── */
+  .badge-preview {
+    display: inline-flex; align-items: center;
+    font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; padding: 3px 10px; border-radius: 20px;
+    background: #1a1a1a; color: #fff;
+    white-space: nowrap;
+  }
+  .el-preview .badge-wrap { display: flex; align-items: flex-start; }
+
+  /* ── ANCHOR PREVIEW ──────────────────────────────────────── */
+  #preview-anchor { cursor: pointer; }
+
+  /* ── RESPONSIVE ──────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    :root { --sidebar: 260px; }
+    .main { padding: 20px 20px 40px; }
+    .el-card-body { grid-template-columns: 1fr; }
+    .el-info { border-left: none; border-top: 1px solid var(--border); }
+  }
+  @media (max-width: 700px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: relative; top: 0; }
+  }
+
+  /* ── SECTION TABS (sidebar top) ─────────────────────────── */
+  .sidebar-header {
+    padding: 14px 20px 10px;
+    border-bottom: 1px solid rgba(139,92,246,.15);
+    font-size: 11px; font-weight: 700; letter-spacing: .07em;
+    text-transform: uppercase;
+    background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  
+  /* ── SCROLL highlight ────────────────────────────────────── */
+  .anchor-to { scroll-margin-top: calc(var(--header-h) + 20px); }
+
+  /* ── LOADING OVERLAY ─────────────────────────────────────── */
+  .loading-overlay {
+    display: none; position: fixed; inset: 0; z-index: 500;
+    background: rgba(17,16,16,.7); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; flex-direction: column; gap: 14px;
+  }
+  .loading-overlay.show { display: flex; }
+  .loading-overlay { background: rgba(6,6,10,.8); backdrop-filter: blur(6px); }
+  .loading-spinner {
+    width: 40px; height: 40px; border: 3px solid rgba(139,92,246,.2);
+    border-top-color: var(--brand-cyan); border-radius: 50%; animation: spin .7s linear infinite;
+  }
+  .loading-text { color: #fff; font-size: 13px; font-weight: 500; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── TOAST ───────────────────────────────────────────────── */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: linear-gradient(135deg, #1a0a2e, #0a1a2e); color: #fff; padding: 10px 20px;
+    border: 1px solid rgba(139,92,246,.4);
+    border-radius: 20px; font-size: 12px; font-weight: 500;
+    box-shadow: var(--shadow); z-index: 600;
+    transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-logo">
+      <div class="topbar-logo-icon">
+        <img src="appsdapps-logo.jpg" alt="APPSDAPPS">
+      </div>
+      <div>
+        <div>APPSDAPPS</div>
+        <div class="topbar-subtitle">Font Style Guide</div>
+      </div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="save-indicator" id="saveIndicator">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Saved
+    </div>
+    <button class="btn btn-ghost" onclick="resetToDefaults()" title="Reset all settings">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/></svg>
+      Reset
+    </button>
+    <button class="btn btn-primary" onclick="downloadPDF()" id="pdfBtn">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download PDF
+    </button>
+  </div>
+</header>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">Configuration</div>
+    <nav class="sidebar-nav" id="sidebarNav">
+      <div class="nav-item active" data-target="cfg-global" onclick="switchConfig('cfg-global', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        Global Settings
+      </div>
+      <div class="nav-item" data-target="cfg-h1" onclick="switchConfig('cfg-h1', this); scrollToSection('sec-headings')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M4 6h16M4 18h7"/></svg>
+        H1 — Page title
+      </div>
+      <div class="nav-item" data-target="cfg-h2" onclick="switchConfig('cfg-h2', this); scrollToSection('sec-headings')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M4 6h16M4 18h7"/></svg>
+        H2 — Section title
+      </div>
+      <div class="nav-item" data-target="cfg-h3" onclick="switchConfig('cfg-h3', this); scrollToSection('sec-headings')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M4 6h16M4 18h7"/></svg>
+        H3 — Sub-section
+      </div>
+      <div class="nav-item" data-target="cfg-h4" onclick="switchConfig('cfg-h4', this); scrollToSection('sec-headings')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M4 6h16M4 18h7"/></svg>
+        H4 — Card title
+      </div>
+      <div class="nav-item" data-target="cfg-body" onclick="switchConfig('cfg-body', this); scrollToSection('sec-body')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+        Body copy
+      </div>
+      <div class="nav-item" data-target="cfg-bodysm" onclick="switchConfig('cfg-bodysm', this); scrollToSection('sec-body')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+        Body small
+      </div>
+      <div class="nav-item" data-target="cfg-caption" onclick="switchConfig('cfg-caption', this); scrollToSection('sec-body')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>
+        Caption / meta
+      </div>
+      <div class="nav-item" data-target="cfg-anchor" onclick="switchConfig('cfg-anchor', this); scrollToSection('sec-links')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        Anchor / Link
+      </div>
+      <div class="nav-item" data-target="cfg-nav" onclick="switchConfig('cfg-nav', this); scrollToSection('sec-links')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        Navigation
+      </div>
+      <div class="nav-item" data-target="cfg-buttons" onclick="switchConfig('cfg-buttons', this); scrollToSection('sec-buttons')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 2H8"/><path d="M12 2v5"/></svg>
+        Buttons
+      </div>
+      <div class="nav-item" data-target="cfg-prices" onclick="switchConfig('cfg-prices', this); scrollToSection('sec-prices')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Prices
+      </div>
+      <div class="nav-item" data-target="cfg-ui" onclick="switchConfig('cfg-ui', this); scrollToSection('sec-ui')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        UI Elements
+      </div>
+    </nav>
+
+    <!-- CONFIG PANELS -->
+    <div class="config-panel" id="configPanels">
+
+      <!-- GLOBAL -->
+      <div class="config-section active" id="cfg-global">
+        <div class="config-title">Global Settings</div>
+        <div class="config-group">
+          <label>Store / Project name</label>
+          <input class="cfg-input" id="g-store-name" value="Hardman Design" oninput="save(); updateAll()">
+        </div>
+        <div class="config-group">
+          <label>Tagline / Subtitle</label>
+          <input class="cfg-input" id="g-tagline" value="Crafted furniture for modern living" oninput="save(); updateAll()">
+        </div>
+        <div class="cfg-separator">Fonts</div>
+        <div class="config-group">
+          <label>Heading font</label>
+          <select class="cfg-select" id="g-heading-font" onchange="save(); updateAll()">
+            <option value="'Joan', serif" selected>Joan (Serif)</option>
+            <option value="'Inter', sans-serif">Inter (Sans-serif)</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <label>Body font</label>
+          <select class="cfg-select" id="g-body-font" onchange="save(); updateAll()">
+            <option value="'Inter', sans-serif" selected>Inter (Sans-serif)</option>
+            <option value="'Joan', serif">Joan (Serif)</option>
+          </select>
+        </div>
+        <div class="cfg-separator">Colours</div>
+        <div class="config-group">
+          <label>Primary text colour</label>
+          <div class="cfg-color-wrap">
+            <input type="color" class="cfg-color" id="g-color-ink" value="#111010" oninput="syncColorText('g-color-ink','g-color-ink-text'); save(); updateAll()">
+            <input class="cfg-color-text" id="g-color-ink-text" value="#111010" oninput="syncColorPicker('g-color-ink-text','g-color-ink'); save(); updateAll()">
+          </div>
+        </div>
+        <div class="config-group">
+          <label>Accent / brand colour</label>
+          <div class="cfg-color-wrap">
+            <input type="color" class="cfg-color" id="g-color-accent" value="#c8a96e" oninput="syncColorText('g-color-accent','g-color-accent-text'); save(); updateAll()">
+            <input class="cfg-color-text" id="g-color-accent-text" value="#c8a96e" oninput="syncColorPicker('g-color-accent-text','g-color-accent'); save(); updateAll()">
+          </div>
+        </div>
+      </div>
+
+      <!-- H1 -->
+      <div class="config-section" id="cfg-h1">
+        <div class="config-title">H1 — Page Title</div>
+        <div class="config-group">
+          <label>Sample text</label>
+          <input class="cfg-input" id="h1-sample" value="Crafted to Last a Lifetime" oninput="save(); updateEl('h1')">
+        </div>
+        <div class="config-group">
+          <label>Usage description</label>
+          <textarea class="cfg-textarea" id="h1-desc" oninput="save(); updateEl('h1')">Used once per page as the primary page title. Hero sections, collection headers, and campaign landing pages. Never repeat H1 on a single page.</textarea>
+        </div>
+        <div class="cfg-separator">Desktop</div>
+        <div class="config-group">
+          <label>Font size</label>
+          <div class="cfg-range-wrap">
+            <input type="range" class="cfg-range" id="h1-size" min="28" max="80" value="52" oninput="updateRangeVal('h1-size','h1-size-val','px'); save(); updateEl('h1')">
+            <span class="cfg-range-val" id="h1-size-val">52px</span>
+          </div>
+        </div>
+        <div class="cfg-separator">Mobile</div>
+        <div class="config-group">
+          <label>Font size (mobile)</label>
+          <div class="cfg-range-wrap">
+            <input type="range" class="cfg-range" id="h1-mobsize" min="20" max="56" value="32" oninput="updateRangeVal('h1-mobsize','h1-mobsize-val','px'); save(); updateEl('h1')">
+            <span class="cfg-range-val" id="h1-mobsize-val">32px</span>
+          </div>
+        </div>
+        <div class="cfg-separator">Style</div>
+        <div class="config-group">
+          <label>Font family</label>
+          <select class="cfg-select" id="h1-font" onchange="save(); updateEl('h1')">
+            <option value="inherit" selected>— Same as global heading —</option>
+            <option value="'Joan', serif">Joan (Serif)</option>
+            <option value="'Inter', sans-serif">Inter (Sans-serif)</option>
+          </select>
+          <div class="cfg-hint">Override the global heading font for H1 only</div>
+        </div>
+        <div class="config-group">
+          <label>Font weight</label>
+          <select class="cfg-select" id="h1-weight" onchange="save(); updateEl('h1')">
+            <option value="300">300 Light</option>
+            <option value="400" selected>400 Regular</option>
+            <option value="600">600 SemiBold</option>
+            <option value="700">700 Bold</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <label>Line height</label>
+          <select class="cfg-select" id="h1-lh" onchange="save(); updateEl('h1')">
+            <option value="1.0" selected>1.0</option>
+            <option value="1.1">1.1</option>
+            <option value="1.2">1.2</option>
+            <option value="1.3">1.3</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <div class="cfg-check-group">
+            <input type="checkbox" class="cfg-check" id="h1-upper" onchange="save(); updateEl('h1')">
+            <span>Uppercase</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- H2 -->
+      <div class="config-section" id="cfg-h2">
+        <div class="config-title">H2 — Section Title</div>
+        <div class="config-group">
+          <label>Sample text</label>
+          <input class="cfg-input" id="h2-sample" value="Materials & Craftsmanship" oninput="save(); updateEl('h2')">
+        </div>
+        <div class="config-group">
+          <label>Usage description</label>
+          <textarea class="cfg-textarea" id="h2-desc" oninput="save(); updateEl('h2')">Major section titles on homepage, about page, and product detail pages. Used to introduce distinct content areas.</textarea>
+        </div>
+        <div class="cfg-separator">Desktop</div>
+        <div class="config-group">
+          <label>Font size</label>
+          <div class="cfg-range-wrap">
+            <input type="range" class="cfg-range" id="h2-size" min="22" max="60" value="38" oninput="updateRangeVal('h2-size','h2-size-val','px'); save(); updateEl('h2')">
+            <span class="cfg-range-val" id="h2-size-val">38px</span>
+          </div>
+        </div>
+        <div class="cfg-separator">Mobile</div>
+        <div class="config-group">
+          <label>Font size (mobile)</label>
+          <div class="cfg-range-wrap">
+            <input type="range" class="cfg-range" id="h2-mobsize" min="16" max="42" value="26" oninput="updateRangeVal('h2-mobsize','h2-mobsize-val','px'); save(); updateEl('h2')">
+            <span class="cfg-range-val" id="h2-mobsize-val">26px</span>
+          </div>
+        </div>
+        <div class="cfg-separator">Style</div>
+        <div class="config-group">
+          <label>Font family</label>
+          <select class="cfg-select" id="h2-font" onchange="save(); updateEl('h2')">
+            <option value="inherit" selected>— Same as global heading —</option>
+            <option value="'Joan', serif">Joan (Serif)</option>
+            <option value="'Inter', sans-serif">Inter (Sans-serif)</option>
+          </select>
+          <div class="cfg-hint">Override the global heading font for H2 only</div>
+        </div>
+        <div class="config-group">
+          <label>Font weight</label>
+          <select class="cfg-select" id="h2-weight" onchange="save(); updateEl('h2')">
+            <option value="300">300 Light</option>
+            <option value="400" selected>400 Regular</option>
+            <option value="600">600 SemiBold</option>
+            <option value="700">700 Bold</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <label>Line height</label>
+          <select class="cfg-select" id="h2-lh" onchange="save(); updateEl('h2')">
+            <option value="1.1">1.1</option>
+            <option value="1.2" selected>1.2</option>
+            <option value="1.3">1.3</option>
+            <option value="1.4">1.4</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <div class="cfg-check-group">
+            <input type="checkbox" class="cfg-check" id="h2-upper" onchange="save(); updateEl('h2')">
+            <span>Uppercase</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- H3 -->
+      <div class="config-section" id="cfg-h3">
+        <div class="config-title">H3 — Sub-section</div>
+        <div class="config-group">
+          <label>Sample text</label>
+          <input class="cfg-input" id="h3-sample" value="Sustainably Sourced Timber" oninput="save(); updateEl('h3')">
+        </div>
+        <div class="config-group">
+          <label>Usage description</label>
+          <textarea class="cfg-textarea" id="h3-desc" oninput="save(); updateEl('h3')">Sub-sections within a content area. Always nested under an H2 — never jump from H1 directly to H3.</textarea>
+        </div>
+        <div class="cfg-separator">Desktop</div>
+        <div class="config-group">
+          <label>Font size</label>
+          <div class="cfg-range-wrap">
+            <input type="range" class="cfg-range" id="h3-size" min="18" max="44" value="28" oninput="updateRangeVal('h3-size','h3-size-val','px'); save(); updateEl('h3')">
+            <span class="cfg-range-val" id="h3-size-val">28px</span>
+          </div>
+        </div>
+        <div class="cfg-separator">Mobile</div>
+        <div class="config-group">
+          <label>Font size (mobile)</label>
+          <div class="cfg-range-wrap">
+            <input type="range" class="cfg-range" id="h3-mobsize" min="14" max="34" value="22" oninput="updateRangeVal('h3-mobsize','h3-mobsize-val','px'); save(); updateEl('h3')">
+            <span class="cfg-range-val" id="h3-mobsize-val">22px</span>
+          </div>
+        </div>
+        <div class="cfg-separator">Style</div>
+        <div class="config-group">
+          <label>Font family</label>
+          <select class="cfg-select" id="h3-font" onchange="save(); updateEl('h3')">
+            <option value="inherit" selected>— Same as global heading —</option>
+            <option value="'Joan', serif">Joan (Serif)</option>
+            <option value="'Inter', sans-serif">Inter (Sans-serif)</option>
+          </select>
+          <div class="cfg-hint">Override the global heading font for H3 only</div>
+        </div>
+        <div class="config-group">
+          <label>Font weight</label>
+          <select class="cfg-select" id="h3-weight" onchange="save(); updateEl('h3')">
+            <option value="300">300 Light</option>
+            <option value="400" selected>400 Regular</option>
+            <option value="600">600 SemiBold</option>
+            <option value="700">700 Bold</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <label>Line height</label>
+          <select class="cfg-select" id="h3-lh" onchange="save(); updateEl('h3')">
+            <option value="1.2">1.2</option>
+            <option value="1.3" selected>1.3</option>
+            <option value="1.4">1.4</option>
+            <option value="1.5">1.5</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <div class="cfg-check-group">
+            <input type="checkbox" class="cfg-check" id="h3-upper" onchange="save(); updateEl('h3')">
+            <span>Uppercase</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- H4 -->
+      <div class="config-section" id="cfg-h4">
+        <div class="config-title">H4 — Card / Product Title</div>
+        <div class="config-group">
+          <label>Sample text</label>
+          <input class="cfg-input" id="h4-sample" value="Oak — Natural Finish" oninput="save(); updateEl('h4')">
+        </div>
+        <div class="config-group">
+          <label>Usage description</label>
+          <textarea class="cfg-textarea" id="h4-desc" oninput="save(); updateEl('h4')">Product card titles on collection pages, related product grids, and spec labels on product detail pages.</textarea>
+        </div>
+        <div class="cfg-separator">Desktop</div>
+        <div class="config-group">
+          <label>Font size</label>
+          <div class="cfg-range-wrap">
+            <input type="range" class="cfg-range" id="h4-size" min="14" max="32" value="22" oninput="updateRangeVal('h4-size','h4-size-val','px'); save(); updateEl('h4')">
+            <span class="cfg-range-val" id="h4-size-val">22px</span>
+          </div>
+        </div>
+        <div class="cfg-separator">Mobile</div>
+        <div class="config-group">
+          <label>Font size (mobile)</label>
+          <div class="cfg-range-wrap">
+            <input type="range" class="cfg-range" id="h4-mobsize" min="12" max="26" value="18" oninput="updateRangeVal('h4-mobsize','h4-mobsize-val','px'); save(); updateEl('h4')">
+            <span class="cfg-range-val" id="h4-mobsize-val">18px</span>
+          </div>
+        </div>
+        <div class="cfg-separator">Style</div>
+        <div class="config-group">
+          <label>Font family</label>
+          <select class="cfg-select" id="h4-font" onchange="save(); updateEl('h4')">
+            <option value="inherit" selected>— Same as global heading —</option>
+            <option value="'Joan', serif">Joan (Serif)</option>
+            <option value="'Inter', sans-serif">Inter (Sans-serif)</option>
+          </select>
+          <div class="cfg-hint">Override the global heading font for H4 only</div>
+        </div>
+        <div class="config-group">
+          <label>Font weight</label>
+          <select class="cfg-select" id="h4-weight" onchange="save(); updateEl('h4')">
+            <option value="300">300 Light</option>
+            <option value="400">400 Regular</option>
+            <option value="600" selected>600 SemiBold</option>
+            <option value="700">700 Bold</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <label>Line height</label>
+          <select class="cfg-select" id="h4-lh" onchange="save(); updateEl('h4')">
+            <option value="1.2">1.2</option>
+            <option value="1.3" selected>1.3</option>
+            <option value="1.4">1.4</option>
+            <option value="1.5">1.5</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <div class="cfg-check-group">
+            <input type="checkbox" class="cfg-check" id="h4-upper" onchange="save(); updateEl('h4')">
+            <span>Uppercase</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BODY -->
+      <div class="config-section" id="cfg-body">
+        <div class="config-title">Body Copy</div>
+        <div class="config-group">
+          <label>Sample text</label>
+          <textarea class="cfg-textarea" id="body-sample" oninput="save(); updateEl('body')">Every piece of Hardman furniture is hand-finished in our workshop using responsibly sourced oak, walnut, and smoked ash. Built for the homes that matter.</textarea>
+        </div>
+        <div class="config-group">
+          <label>Usage description</label>
+          <textarea class="cfg-textarea" id="body-desc" oninput="save(); updateEl('body')">Main body paragraphs across all pages — product descriptions, about page content, blog posts, and any long-form text over two lines.</textarea>
+        </div>
+        <div class="cfg-separator">Style</div>
+        <div class="config-group">
+          <label>Font size</label>
+          <div class="cfg-range-wrap">
+            <input type="range" class="cfg-range" id="body-size" min="13" max="20" value="16" oninput="updateRangeVal('body-size','body-size-val','px'); save(); updateEl('body')">
+            <span class="cfg-range-val" id="body-size-val">16px</span>
+          </div>
+        </div>
+        <div class="config-group">
+          <label>Font weight</label>
+          <select class="cfg-select" id="body-weight" onchange="save(); updateEl('body')">
+            <option value="300">300 Light</option>
+            <option value="400" selected>400 Regular</option>
+            <option value="500">500 Medium</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <label>Line height</label>
+          <select class="cfg-select" id="body-lh" onchange="save(); updateEl('body')">
+            <option value="1.4">1.4 — Tight</option>
+            <option value="1.5">1.5 — Comfortable</option>
+            <option value="1.6" selected>1.6 — Relaxed</option>
+            <option value="1.7">1.7 — Airy</option>
+            <option value="1.8">1.8 — Very open</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <div class="cfg-check-group">
+            <input type="checkbox" class="cfg-check" id="body-upper" onchange="save(); updateEl('body')">
+            <span>Uppercase</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BODY SM -->
+      <div class="config-section" id="cfg-bodysm">
+        <div class="config-title">Body Small</div>
+        <div class="config-group">
+          <label>Sample text</label>
+          <input class="cfg-input" id="bodysm-sample" value="Free delivery on orders over £150. Returns accepted within 30 days." oninput="save(); updateEl('bodysm')">
+        </div>
+        <div class="config-group">
+          <label>Usage description</label>
+          <textarea class="cfg-textarea" id="bodysm-desc" oninput="save(); updateEl('bodysm')">Secondary supporting text — delivery notices, stock availability, short policy notes, and supplementary information beneath primary body copy.</textarea>
+        </div>
+        <div class="cfg-separator">Style</div>
+        <div class="config-group">
+          <label>Font size</label>
+          <div class="cfg-range-wrap">
+            <input type="range" class="cfg-range" id="bodysm-size" min="11" max="16" value="14" oninput="updateRangeVal('bodysm-size','bodysm-size-val','px'); save(); updateEl('bodysm')">
+            <span class="cfg-range-val" id="bodysm-size-val">14px</span>
+          </div>
+        </div>
+        <div class="config-group">
+          <label>Font weight</label>
+          <select class="cfg-select" id="bodysm-weight" onchange="save(); updateEl('bodysm')">
+            <option value="300">300 Light</option>
+            <option value="400" selected>400 Regular</option>
+            <option value="500">500 Medium</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <label>Line height</label>
+          <select class="cfg-select" id="bodysm-lh" onchange="save(); updateEl('bodysm')">
+            <option value="1.4">1.4</option>
+            <option value="1.5" selected>1.5</option>
+            <option value="1.6">1.6</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- CAPTION -->
+      <div class="config-section" id="cfg-caption">
+        <div class="config-title">Caption / Meta</div>
+        <div class="config-group">
+          <label>Sample text</label>
+          <input class="cfg-input" id="caption-sample" value="Photography: Hardman Design Studio — Oak finish, natural light." oninput="save(); updateEl('caption')">
+        </div>
+        <div class="config-group">
+          <label>Usage description</label>
+          <textarea class="cfg-textarea" id="caption-desc" oninput="save(); updateEl('caption')">Image captions, photo credits, product SKU references, lead time notes, and small print beneath images or tables. Always italic.</textarea>
+        </div>
+        <div class="cfg-separator">Style</div>
+        <div class="config-group">
+          <label>Font size</label>
+          <div class="cfg-range-wrap">
+            <input type="range" class="cfg-range" id="caption-size" min="10" max="14" value="12" oninput="updateRangeVal('caption-size','caption-size-val','px'); save(); updateEl('caption')">
+            <span class="cfg-range-val" id="caption-size-val">12px</span>
+          </div>
+        </div>
+        <div class="config-group">
+          <label>Font weight</label>
+          <select class="cfg-select" id="caption-weight" onchange="save(); updateEl('caption')">
+            <option value="300">300 Light</option>
+            <option value="400" selected>400 Regular</option>
+            <option value="500">500 Medium</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <label>Line height</label>
+          <select class="cfg-select" id="caption-lh" onchange="save(); updateEl('caption')">
+            <option value="1.3">1.3</option>
+            <option value="1.4" selected>1.4</option>
+            <option value="1.5">1.5</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <div class="cfg-check-group">
+            <input type="checkbox" class="cfg-check" id="caption-upper" onchange="save(); updateEl('caption')">
+            <span>Uppercase</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANCHOR -->
+      <div class="config-section" id="cfg-anchor">
+        <div class="config-title">Anchor / Link</div>
+        <div class="config-group">
+          <label>Sample text</label>
+          <input class="cfg-input" id="anchor-sample" value="View the full collection" oninput="save(); updateEl('anchor')">
+        </div>
+        <div class="config-group">
+          <label>Usage description</label>
+          <textarea class="cfg-textarea" id="anchor-desc" oninput="save(); updateEl('anchor')">Inline text links within body copy, footer links, breadcrumbs, and 'read more' links in blog posts. Not for navigation.</textarea>
+        </div>
+        <div class="cfg-separator">Style</div>
+        <div class="config-group">
+          <label>Font size</label>
+          <div class="cfg-range-wrap">
+            <input type="range" class="cfg-range" id="anchor-size" min="12" max="19" value="16" oninput="updateRangeVal('anchor-size','anchor-size-val','px'); save(); updateEl('anchor')">
+            <span class="cfg-range-val" id="anchor-size-val">16px</span>
+          </div>
+        </div>
+        <div class="config-group">
+          <label>Font weight</label>
+          <select class="cfg-select" id="anchor-weight" onchange="save(); updateEl('anchor')">
+            <option value="300">300 Light</option>
+            <option value="400" selected>400 Regular</option>
+            <option value="500">500 Medium</option>
+            <option value="600">600 SemiBold</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <label>Colour</label>
+          <div class="cfg-color-wrap">
+            <input type="color" class="cfg-color" id="anchor-color" value="#1a1a1a" oninput="syncColorText('anchor-color','anchor-color-text'); save(); updateEl('anchor')">
+            <input class="cfg-color-text" id="anchor-color-text" value="#1a1a1a" oninput="syncColorPicker('anchor-color-text','anchor-color'); save(); updateEl('anchor')">
+          </div>
+        </div>
+        <div class="config-group">
+          <label>Hover colour</label>
+          <div class="cfg-color-wrap">
+            <input type="color" class="cfg-color" id="anchor-hover-color" value="#555555" oninput="syncColorText('anchor-hover-color','anchor-hover-color-text'); save(); updateEl('anchor')">
+            <input class="cfg-color-text" id="anchor-hover-color-text" value="#555555" oninput="syncColorPicker('anchor-hover-color-text','anchor-hover-color'); save(); updateEl('anchor')">
+          </div>
+        </div>
+        <div class="config-group">
+          <label>Decoration</label>
+          <select class="cfg-select" id="anchor-deco" onchange="save(); updateEl('anchor')">
+            <option value="none">None</option>
+            <option value="underline" selected>Underline</option>
+            <option value="underline dotted">Underline dotted</option>
+            <option value="underline dashed">Underline dashed</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <div class="cfg-check-group">
+            <input type="checkbox" class="cfg-check" id="anchor-upper" onchange="save(); updateEl('anchor')">
+            <span>Uppercase</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NAV -->
+      <div class="config-section" id="cfg-nav">
+        <div class="config-title">Navigation</div>
+        <div class="config-group">
+          <label>Sample text</label>
+          <input class="cfg-input" id="nav-sample" value="Shop   Collections   About   Contact" oninput="save(); updateEl('nav')">
+        </div>
+        <div class="config-group">
+          <label>Usage description</label>
+          <textarea class="cfg-textarea" id="nav-desc" oninput="save(); updateEl('nav')">Header navigation links, footer navigation columns, and breadcrumb trails. Never use heading font in nav — it reduces scannability at small sizes.</textarea>
+        </div>
+        <div class="cfg-separator">Style</div>
+        <div class="config-group">
+          <label>Font size</label>
+          <div class="cfg-range-wrap">
+            <input type="range" class="cfg-range" id="nav-size" min="12" max="18" value="14" oninput="updateRangeVal('nav-size','nav-size-val','px'); save(); updateEl('nav')">
+            <span class="cfg-range-val" id="nav-size-val">14px</span>
+          </div>
+        </div>
+        <div class="config-group">
+          <label>Font weight</label>
+          <select class="cfg-select" id="nav-weight" onchange="save(); updateEl('nav')">
+            <option value="400">400 Regular</option>
+            <option value="500" selected>500 Medium</option>
+            <option value="600">600 SemiBold</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <label>Letter spacing</label>
+          <div class="cfg-range-wrap">
+            <input type="range" class="cfg-range" id="nav-tracking" min="0" max="20" value="0" step="1" oninput="updateRangeVal('nav-tracking','nav-tracking-val','%'); save(); updateEl('nav')">
+            <span class="cfg-range-val" id="nav-tracking-val">0%</span>
+          </div>
+          <div class="cfg-hint">Stored as em (value ÷ 100)</div>
+        </div>
+        <div class="config-group">
+          <div class="cfg-check-group">
+            <input type="checkbox" class="cfg-check" id="nav-upper" onchange="save(); updateEl('nav')">
+            <span>Uppercase</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="config-section" id="cfg-buttons">
+        <div class="config-title">Button Variants</div>
+        <div class="blocks-list" id="btn-blocks-list"></div>
+        <button class="add-block-btn" onclick="addButtonBlock()">+ Add button variant</button>
+        <div class="block-edit-panel" id="btn-edit-panel"></div>
+      </div>
+
+      <!-- PRICES -->
+      <div class="config-section" id="cfg-prices">
+        <div class="config-title">Price Variants</div>
+        <div class="blocks-list" id="price-blocks-list"></div>
+        <button class="add-block-btn" onclick="addPriceBlock()">+ Add price variant</button>
+        <div class="block-edit-panel" id="price-edit-panel"></div>
+      </div>
+
+      <!-- UI ELEMENTS -->
+      <div class="config-section" id="cfg-ui">
+        <div class="config-title">UI Elements</div>
+
+        <div class="cfg-separator">Badge / Tag</div>
+        <div class="config-group">
+          <label>Sample text</label>
+          <input class="cfg-input" id="badge-sample" value="New arrival" oninput="save(); updateEl('badge')">
+        </div>
+        <div class="config-group">
+          <label>Usage description</label>
+          <textarea class="cfg-textarea" id="badge-desc" oninput="save(); updateEl('badge')">Short status labels on product cards — New Arrival, Sale, Limited Edition, Sold Out. Maximum 2 words.</textarea>
+        </div>
+        <div class="config-group">
+          <label>Font size</label>
+          <div class="cfg-range-wrap">
+            <input type="range" class="cfg-range" id="badge-size" min="9" max="14" value="11" oninput="updateRangeVal('badge-size','badge-size-val','px'); save(); updateEl('badge')">
+            <span class="cfg-range-val" id="badge-size-val">11px</span>
+          </div>
+        </div>
+        <div class="config-group">
+          <label>Font weight</label>
+          <select class="cfg-select" id="badge-weight" onchange="save(); updateEl('badge')">
+            <option value="600">600 SemiBold</option>
+            <option value="700" selected>700 Bold</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <label>Background colour</label>
+          <div class="cfg-color-wrap">
+            <input type="color" class="cfg-color" id="badge-bg" value="#1a1a1a" oninput="syncColorText('badge-bg','badge-bg-text'); save(); updateEl('badge')">
+            <input class="cfg-color-text" id="badge-bg-text" value="#1a1a1a" oninput="syncColorPicker('badge-bg-text','badge-bg'); save(); updateEl('badge')">
+          </div>
+        </div>
+        <div class="config-group">
+          <label>Text colour</label>
+          <div class="cfg-color-wrap">
+            <input type="color" class="cfg-color" id="badge-color" value="#ffffff" oninput="syncColorText('badge-color','badge-color-text'); save(); updateEl('badge')">
+            <input class="cfg-color-text" id="badge-color-text" value="#ffffff" oninput="syncColorPicker('badge-color-text','badge-color'); save(); updateEl('badge')">
+          </div>
+        </div>
+        <div class="config-group">
+          <label>Border radius</label>
+          <div class="cfg-range-wrap">
+            <input type="range" class="cfg-range" id="badge-radius" min="0" max="30" value="20" oninput="updateRangeVal('badge-radius','badge-radius-val','px'); save(); updateEl('badge')">
+            <span class="cfg-range-val" id="badge-radius-val">20px</span>
+          </div>
+          <div class="cfg-hint">0 = square, 20 = pill shape</div>
+        </div>
+        <div class="config-group">
+          <label>Max width (optional)</label>
+          <div class="cfg-range-wrap">
+            <input type="range" class="cfg-range" id="badge-maxwidth" min="0" max="300" step="10" value="0" oninput="updateRangeVal('badge-maxwidth','badge-maxwidth-val','px'); save(); updateEl('badge')">
+            <span class="cfg-range-val" id="badge-maxwidth-val">Auto</span>
+          </div>
+          <div class="cfg-hint">0 = auto (shrinks to text). Set a value to cap width.</div>
+        </div>
+
+        <div class="cfg-separator">Form Label</div>
+        <div class="config-group">
+          <label>Sample text</label>
+          <input class="cfg-input" id="formlbl-sample" value="Email address" oninput="save(); updateEl('formlbl')">
+        </div>
+        <div class="config-group">
+          <label>Usage description</label>
+          <textarea class="cfg-textarea" id="formlbl-desc" oninput="save(); updateEl('formlbl')">Labels above input fields in checkout, contact forms, newsletter signup, and account pages. Always displayed above the input.</textarea>
+        </div>
+        <div class="config-group">
+          <label>Font size</label>
+          <div class="cfg-range-wrap">
+            <input type="range" class="cfg-range" id="formlbl-size" min="11" max="16" value="13" oninput="updateRangeVal('formlbl-size','formlbl-size-val','px'); save(); updateEl('formlbl')">
+            <span class="cfg-range-val" id="formlbl-size-val">13px</span>
+          </div>
+        </div>
+        <div class="config-group">
+          <label>Font weight</label>
+          <select class="cfg-select" id="formlbl-weight" onchange="save(); updateEl('formlbl')">
+            <option value="400">400 Regular</option>
+            <option value="500" selected>500 Medium</option>
+            <option value="600">600 SemiBold</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <div class="cfg-check-group">
+            <input type="checkbox" class="cfg-check" id="formlbl-upper" onchange="save(); updateEl('formlbl')">
+            <span>Uppercase</span>
+          </div>
+        </div>
+
+        <div class="cfg-separator">Footer Copy</div>
+        <div class="config-group">
+          <label>Sample text</label>
+          <input class="cfg-input" id="footer-sample" value="© 2024 Hardman Design Ltd. All rights reserved." oninput="save(); updateEl('footer')">
+        </div>
+        <div class="config-group">
+          <label>Usage description</label>
+          <textarea class="cfg-textarea" id="footer-desc" oninput="save(); updateEl('footer')">Footer copyright notice, legal links, company registration details, and social proof text.</textarea>
+        </div>
+        <div class="config-group">
+          <label>Font size</label>
+          <div class="cfg-range-wrap">
+            <input type="range" class="cfg-range" id="footer-size" min="11" max="15" value="13" oninput="updateRangeVal('footer-size','footer-size-val','px'); save(); updateEl('footer')">
+            <span class="cfg-range-val" id="footer-size-val">13px</span>
+          </div>
+        </div>
+        <div class="config-group">
+          <label>Font weight</label>
+          <select class="cfg-select" id="footer-weight" onchange="save(); updateEl('footer')">
+            <option value="300">300 Light</option>
+            <option value="400" selected>400 Regular</option>
+            <option value="500">500 Medium</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <label>Line height</label>
+          <select class="cfg-select" id="footer-lh" onchange="save(); updateEl('footer')">
+            <option value="1.4">1.4</option>
+            <option value="1.5">1.5</option>
+            <option value="1.6" selected>1.6</option>
+            <option value="1.7">1.7</option>
+          </select>
+        </div>
+      </div>
+
+    </div><!-- /config-panels -->
+  </aside>
+
+  <!-- MAIN PREVIEW -->
+  <main class="main" id="mainPreview">
+
+    <!-- STORE INFO -->
+    <div class="store-card" id="storeInfoCard">
+      <div>
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(139,92,246,.7);margin-bottom:4px;">Project</div>
+        <div style="font-size:20px;font-weight:600;letter-spacing:-.02em;color:#fff;" id="preview-store-name">Hardman Design</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.5);margin-top:3px;" id="preview-tagline">Crafted furniture for modern living</div>
+      </div>
+      <div>
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(34,211,238,.7);margin-bottom:4px;">Heading Font</div>
+        <div style="font-size:15px;font-weight:500;color:#fff;" id="preview-hfont-name">Joan</div>
+      </div>
+      <div>
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(34,211,238,.7);margin-bottom:4px;">Body Font</div>
+        <div style="font-size:15px;font-weight:500;color:#fff;" id="preview-bfont-name">Inter</div>
+      </div>
+    </div>
+
+    <!-- HEADINGS -->
+    <div class="anchor-to" id="sec-headings">
+      <div class="section-header">
+        <div class="section-number">1</div>
+        <div class="section-title">Headings</div>
+      </div>
+
+      <!-- H1 -->
+      <div class="el-card">
+        <div class="el-card-header" onclick="switchConfig('cfg-h1', document.querySelector('[data-target=cfg-h1]'))">
+          <span class="el-card-tag">H1 — Page Title</span>
+          <span class="el-card-meta" id="meta-h1">52px desktop · 32px mobile · 400</span>
+          <span class="el-card-toggle">← edit</span>
+        </div>
+        <div class="el-card-body">
+          <div class="el-preview">
+            <div class="el-preview-mob-pill"><span class="pill pill-d">Desktop</span><span class="pill-size" id="meta-h1-d">52px</span></div>
+            <div id="preview-h1" style="line-height:1.1;">Crafted to Last a Lifetime</div>
+            <div class="el-preview-mob-row">
+              <div class="el-preview-mob-pill"><span class="pill pill-m">Mobile</span><span class="pill-size" id="meta-h1-m">32px</span></div>
+              <div id="preview-h1-mob" style="line-height:1.1;">Crafted to Last a Lifetime</div>
+            </div>
+          </div>
+          <div class="el-info"><div class="el-info-label">When to use</div><div class="el-info-desc" id="desc-h1">Used once per page as the primary page title.</div></div>
+          <div class="el-specs" id="specs-h1"></div>
+        </div>
+      </div>
+
+      <!-- H2 -->
+      <div class="el-card">
+        <div class="el-card-header" onclick="switchConfig('cfg-h2', document.querySelector('[data-target=cfg-h2]'))">
+          <span class="el-card-tag">H2 — Section Title</span>
+          <span class="el-card-meta" id="meta-h2">38px desktop · 26px mobile · 400</span>
+          <span class="el-card-toggle">← edit</span>
+        </div>
+        <div class="el-card-body">
+          <div class="el-preview">
+            <div class="el-preview-mob-pill"><span class="pill pill-d">Desktop</span><span class="pill-size" id="meta-h2-d">38px</span></div>
+            <div id="preview-h2" style="line-height:1.2;">Materials & Craftsmanship</div>
+            <div class="el-preview-mob-row">
+              <div class="el-preview-mob-pill"><span class="pill pill-m">Mobile</span><span class="pill-size" id="meta-h2-m">26px</span></div>
+              <div id="preview-h2-mob" style="line-height:1.2;">Materials & Craftsmanship</div>
+            </div>
+          </div>
+          <div class="el-info"><div class="el-info-label">When to use</div><div class="el-info-desc" id="desc-h2">Major section titles on homepage and product detail pages.</div></div>
+          <div class="el-specs" id="specs-h2"></div>
+        </div>
+      </div>
+
+      <!-- H3 -->
+      <div class="el-card">
+        <div class="el-card-header" onclick="switchConfig('cfg-h3', document.querySelector('[data-target=cfg-h3]'))">
+          <span class="el-card-tag">H3 — Sub-section</span>
+          <span class="el-card-meta" id="meta-h3">28px desktop · 22px mobile · 400</span>
+          <span class="el-card-toggle">← edit</span>
+        </div>
+        <div class="el-card-body">
+          <div class="el-preview">
+            <div class="el-preview-mob-pill"><span class="pill pill-d">Desktop</span><span class="pill-size" id="meta-h3-d">28px</span></div>
+            <div id="preview-h3">Sustainably Sourced Timber</div>
+            <div class="el-preview-mob-row">
+              <div class="el-preview-mob-pill"><span class="pill pill-m">Mobile</span><span class="pill-size" id="meta-h3-m">22px</span></div>
+              <div id="preview-h3-mob">Sustainably Sourced Timber</div>
+            </div>
+          </div>
+          <div class="el-info"><div class="el-info-label">When to use</div><div class="el-info-desc" id="desc-h3">Sub-sections within a content area.</div></div>
+          <div class="el-specs" id="specs-h3"></div>
+        </div>
+      </div>
+
+      <!-- H4 -->
+      <div class="el-card">
+        <div class="el-card-header" onclick="switchConfig('cfg-h4', document.querySelector('[data-target=cfg-h4]'))">
+          <span class="el-card-tag">H4 — Card / Product Title</span>
+          <span class="el-card-meta" id="meta-h4">22px desktop · 18px mobile · 600</span>
+          <span class="el-card-toggle">← edit</span>
+        </div>
+        <div class="el-card-body">
+          <div class="el-preview">
+            <div class="el-preview-mob-pill"><span class="pill pill-d">Desktop</span><span class="pill-size" id="meta-h4-d">22px</span></div>
+            <div id="preview-h4">Oak — Natural Finish</div>
+            <div class="el-preview-mob-row">
+              <div class="el-preview-mob-pill"><span class="pill pill-m">Mobile</span><span class="pill-size" id="meta-h4-m">18px</span></div>
+              <div id="preview-h4-mob">Oak — Natural Finish</div>
+            </div>
+          </div>
+          <div class="el-info"><div class="el-info-label">When to use</div><div class="el-info-desc" id="desc-h4">Product card titles and spec labels.</div></div>
+          <div class="el-specs" id="specs-h4"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BODY COPY -->
+    <div class="anchor-to" id="sec-body">
+      <div class="section-header">
+        <div class="section-number">2</div>
+        <div class="section-title">Body Copy</div>
+      </div>
+
+      <div class="el-card">
+        <div class="el-card-header" onclick="switchConfig('cfg-body', document.querySelector('[data-target=cfg-body]'))">
+          <span class="el-card-tag">Body — Default</span>
+          <span class="el-card-meta" id="meta-body">16px · 400 · LH 1.6</span>
+          <span class="el-card-toggle">← edit</span>
+        </div>
+        <div class="el-card-body">
+          <div class="el-preview"><div id="preview-body">Every piece of Hardman furniture is hand-finished in our workshop using responsibly sourced oak, walnut, and smoked ash.</div></div>
+          <div class="el-info"><div class="el-info-label">When to use</div><div class="el-info-desc" id="desc-body">Main body paragraphs across all pages.</div></div>
+          <div class="el-specs" id="specs-body"></div>
+        </div>
+      </div>
+
+      <div class="el-card">
+        <div class="el-card-header" onclick="switchConfig('cfg-bodysm', document.querySelector('[data-target=cfg-bodysm]'))">
+          <span class="el-card-tag">Body Small</span>
+          <span class="el-card-meta" id="meta-bodysm">14px · 400 · LH 1.5</span>
+          <span class="el-card-toggle">← edit</span>
+        </div>
+        <div class="el-card-body">
+          <div class="el-preview"><div id="preview-bodysm">Free delivery on orders over £150. Returns accepted within 30 days.</div></div>
+          <div class="el-info"><div class="el-info-label">When to use</div><div class="el-info-desc" id="desc-bodysm">Secondary supporting text.</div></div>
+          <div class="el-specs" id="specs-bodysm"></div>
+        </div>
+      </div>
+
+      <div class="el-card">
+        <div class="el-card-header" onclick="switchConfig('cfg-caption', document.querySelector('[data-target=cfg-caption]'))">
+          <span class="el-card-tag">Caption / Meta</span>
+          <span class="el-card-meta" id="meta-caption">12px · 400 · italic</span>
+          <span class="el-card-toggle">← edit</span>
+        </div>
+        <div class="el-card-body">
+          <div class="el-preview"><div id="preview-caption" style="font-style:italic;">Photography: Hardman Design Studio — Oak finish, natural light.</div></div>
+          <div class="el-info"><div class="el-info-label">When to use</div><div class="el-info-desc" id="desc-caption">Image captions, photo credits, small print.</div></div>
+          <div class="el-specs" id="specs-caption"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LINKS & NAV -->
+    <div class="anchor-to" id="sec-links">
+      <div class="section-header">
+        <div class="section-number">3</div>
+        <div class="section-title">Links & Navigation</div>
+      </div>
+
+      <div class="el-card">
+        <div class="el-card-header" onclick="switchConfig('cfg-anchor', document.querySelector('[data-target=cfg-anchor]'))">
+          <span class="el-card-tag">Anchor / Link</span>
+          <span class="el-card-meta" id="meta-anchor">16px · 400 · underline</span>
+          <span class="el-card-toggle">← edit</span>
+        </div>
+        <div class="el-card-body">
+          <div class="el-preview"><a id="preview-anchor" href="#" onclick="return false;">View the full collection</a></div>
+          <div class="el-info"><div class="el-info-label">When to use</div><div class="el-info-desc" id="desc-anchor">Inline text links within body copy and footer.</div></div>
+          <div class="el-specs" id="specs-anchor"></div>
+        </div>
+      </div>
+
+      <div class="el-card">
+        <div class="el-card-header" onclick="switchConfig('cfg-nav', document.querySelector('[data-target=cfg-nav]'))">
+          <span class="el-card-tag">Navigation</span>
+          <span class="el-card-meta" id="meta-nav">14px · 500</span>
+          <span class="el-card-toggle">← edit</span>
+        </div>
+        <div class="el-card-body">
+          <div class="el-preview"><div id="preview-nav">Shop   Collections   About   Contact</div></div>
+          <div class="el-info"><div class="el-info-label">When to use</div><div class="el-info-desc" id="desc-nav">Header navigation links, footer nav, breadcrumbs.</div></div>
+          <div class="el-specs" id="specs-nav"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="anchor-to" id="sec-buttons">
+      <div class="section-header">
+        <div class="section-number">4</div>
+        <div class="section-title">Buttons</div>
+      </div>
+      <div id="buttons-preview-area">
+        <div class="el-card" style="padding:24px;text-align:center;color:var(--ink-light);font-size:13px;">
+          No button variants yet — click <strong>Buttons</strong> in the sidebar and add one.
+        </div>
+      </div>
+    </div>
+
+    <!-- PRICES -->
+    <div class="anchor-to" id="sec-prices">
+      <div class="section-header">
+        <div class="section-number">5</div>
+        <div class="section-title">Prices</div>
+      </div>
+      <div id="prices-preview-area">
+        <div class="el-card" style="padding:24px;text-align:center;color:var(--ink-light);font-size:13px;">
+          No price variants yet — click <strong>Prices</strong> in the sidebar and add one.
+        </div>
+      </div>
+    </div>
+
+    <!-- UI ELEMENTS -->
+    <div class="anchor-to" id="sec-ui">
+      <div class="section-header">
+        <div class="section-number">6</div>
+        <div class="section-title">UI Elements</div>
+      </div>
+
+      <div class="el-card">
+        <div class="el-card-header" onclick="switchConfig('cfg-ui', document.querySelector('[data-target=cfg-ui]'))">
+          <span class="el-card-tag">Badge / Tag</span>
+          <span class="el-card-meta" id="meta-badge">11px · 700 · uppercase</span>
+          <span class="el-card-toggle">← edit</span>
+        </div>
+        <div class="el-card-body">
+          <div class="el-preview"><div class="badge-wrap"><div id="preview-badge" class="badge-preview">New arrival</div></div></div>
+          <div class="el-info"><div class="el-info-label">When to use</div><div class="el-info-desc" id="desc-badge">Short status labels on product cards.</div></div>
+          <div class="el-specs" id="specs-badge"></div>
+        </div>
+      </div>
+
+      <div class="el-card">
+        <div class="el-card-header" onclick="switchConfig('cfg-ui', document.querySelector('[data-target=cfg-ui]'))">
+          <span class="el-card-tag">Form Label</span>
+          <span class="el-card-meta" id="meta-formlbl">13px · 500</span>
+          <span class="el-card-toggle">← edit</span>
+        </div>
+        <div class="el-card-body">
+          <div class="el-preview"><div id="preview-formlbl">Email address</div></div>
+          <div class="el-info"><div class="el-info-label">When to use</div><div class="el-info-desc" id="desc-formlbl">Labels above input fields in checkout and forms.</div></div>
+          <div class="el-specs" id="specs-formlbl"></div>
+        </div>
+      </div>
+
+      <div class="el-card">
+        <div class="el-card-header" onclick="switchConfig('cfg-ui', document.querySelector('[data-target=cfg-ui]'))">
+          <span class="el-card-tag">Footer Copy</span>
+          <span class="el-card-meta" id="meta-footer">13px · 400 · LH 1.6</span>
+          <span class="el-card-toggle">← edit</span>
+        </div>
+        <div class="el-card-body">
+          <div class="el-preview"><div id="preview-footer">© 2024 Hardman Design Ltd. All rights reserved.</div></div>
+          <div class="el-info"><div class="el-info-label">When to use</div><div class="el-info-desc" id="desc-footer">Footer copyright notice, legal links, company details.</div></div>
+          <div class="el-specs" id="specs-footer"></div>
+        </div>
+      </div>
+    </div>
+
+  </main><!-- /main -->
+</div><!-- /layout -->
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">Generating PDF…</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- jsPDF + autoTable -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════════════
+const LS_KEY = 'fsg_v2';
+
+let buttonBlocks = [];
+let priceBlocks  = [];
+let activeBtnId  = null;
+let activePriceId = null;
+
+// ── Defaults ──────────────────────────────────────────────────
+function defaults() {
+  return {
+    'g-store-name': 'Hardman Design',
+    'g-tagline': 'Crafted furniture for modern living',
+    'g-heading-font': "'Joan', serif",
+    'g-body-font': "'Inter', sans-serif",
+    'g-color-ink': '#111010',
+    'g-color-accent': '#c8a96e',
+
+    'h1-sample': 'Crafted to Last a Lifetime',
+    'h1-desc': 'Used once per page as the primary page title. Hero sections, collection headers, and campaign landing pages. Never repeat H1 on a single page.',
+    'h1-size': '52', 'h1-mobsize': '32', 'h1-weight': '400', 'h1-lh': '1.0', 'h1-upper': false, 'h1-font': 'inherit',
+
+    'h2-sample': 'Materials & Craftsmanship',
+    'h2-desc': 'Major section titles on homepage, about page, and product detail pages. Used to introduce distinct content areas.',
+    'h2-size': '38', 'h2-mobsize': '26', 'h2-weight': '400', 'h2-lh': '1.2', 'h2-upper': false, 'h2-font': 'inherit',
+
+    'h3-sample': 'Sustainably Sourced Timber',
+    'h3-desc': 'Sub-sections within a content area. Always nested under an H2 — never jump from H1 directly to H3.',
+    'h3-size': '28', 'h3-mobsize': '22', 'h3-weight': '400', 'h3-lh': '1.3', 'h3-upper': false, 'h3-font': 'inherit',
+
+    'h4-sample': 'Oak — Natural Finish',
+    'h4-desc': 'Product card titles on collection pages, related product grids, and spec labels on product detail pages.',
+    'h4-size': '22', 'h4-mobsize': '18', 'h4-weight': '600', 'h4-lh': '1.3', 'h4-upper': false, 'h4-font': 'inherit',
+
+    'body-sample': 'Every piece of Hardman furniture is hand-finished in our workshop using responsibly sourced oak, walnut, and smoked ash. Built for the homes that matter.',
+    'body-desc': 'Main body paragraphs across all pages — product descriptions, about page content, blog posts, and any long-form text over two lines.',
+    'body-size': '16', 'body-weight': '400', 'body-lh': '1.6', 'body-upper': false,
+
+    'bodysm-sample': 'Free delivery on orders over £150. Returns accepted within 30 days.',
+    'bodysm-desc': 'Secondary supporting text — delivery notices, stock availability, short policy notes.',
+    'bodysm-size': '14', 'bodysm-weight': '400', 'bodysm-lh': '1.5',
+
+    'caption-sample': 'Photography: Hardman Design Studio — Oak finish, natural light.',
+    'caption-desc': 'Image captions, photo credits, product SKU references, lead time notes, and small print beneath images or tables. Always italic.',
+    'caption-size': '12', 'caption-weight': '400', 'caption-lh': '1.4', 'caption-upper': false,
+
+    'anchor-sample': 'View the full collection',
+    'anchor-desc': 'Inline text links within body copy, footer links, breadcrumbs, and read more links in blog posts.',
+    'anchor-size': '16', 'anchor-weight': '400', 'anchor-color': '#1a1a1a', 'anchor-hover-color': '#555555',
+    'anchor-deco': 'underline', 'anchor-upper': false,
+
+    'nav-sample': 'Shop   Collections   About   Contact',
+    'nav-desc': 'Header navigation links, footer navigation columns, and breadcrumb trails.',
+    'nav-size': '14', 'nav-weight': '500', 'nav-tracking': '0', 'nav-upper': false,
+
+    'badge-sample': 'New arrival',
+    'badge-desc': 'Short status labels on product cards — New Arrival, Sale, Limited Edition, Sold Out. Maximum 2 words.',
+    'badge-size': '11', 'badge-weight': '700', 'badge-bg': '#1a1a1a', 'badge-color': '#ffffff',
+    'badge-radius': '20', 'badge-maxwidth': '0',
+
+    'formlbl-sample': 'Email address',
+    'formlbl-desc': 'Labels above input fields in checkout, contact forms, newsletter signup, and account pages.',
+    'formlbl-size': '13', 'formlbl-weight': '500', 'formlbl-upper': false,
+
+    'footer-sample': '© 2024 Hardman Design Ltd. All rights reserved.',
+    'footer-desc': 'Footer copyright notice, legal links, company registration details, and social proof text.',
+    'footer-size': '13', 'footer-weight': '400', 'footer-lh': '1.6',
+
+    buttonBlocks: [],
+    priceBlocks: []
+  };
+}
+
+// ── Save / Load ────────────────────────────────────────────────
+function save() {
+  const data = { ...defaults() };
+  document.querySelectorAll('[id^="g-"],[id^="h1-"],[id^="h2-"],[id^="h3-"],[id^="h4-"],[id^="body-"],[id^="bodysm-"],[id^="caption-"],[id^="anchor-"],[id^="nav-"],[id^="badge-"],[id^="formlbl-"],[id^="footer-"]').forEach(el => {
+    if(el.type === 'checkbox') data[el.id] = el.checked;
+    else data[el.id] = el.value;
+  });
+  data.buttonBlocks = JSON.parse(JSON.stringify(buttonBlocks));
+  data.priceBlocks  = JSON.parse(JSON.stringify(priceBlocks));
+  try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch(e){}
+  flashSaved();
+}
+
+let saveTimer;
+function flashSaved() {
+  const si = document.getElementById('saveIndicator');
+  if(!si) return;
+  si.classList.add('saved');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => si.classList.remove('saved'), 1800);
+}
+
+function loadFromStorage() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if(!raw) return false;
+    const data = JSON.parse(raw);
+    Object.keys(data).forEach(k => {
+      if(k === 'buttonBlocks' || k === 'priceBlocks') return;
+      const el = document.getElementById(k);
+      if(!el) return;
+      if(el.type === 'checkbox') el.checked = data[k];
+      else el.value = data[k];
+    });
+    // sync color text fields
+    ['g-color-ink','g-color-accent','anchor-color','anchor-hover-color','badge-bg','badge-color'].forEach(id => {
+      const el = document.getElementById(id);
+      const textEl = document.getElementById(id+'-text');
+      if(el && textEl) textEl.value = el.value;
+    });
+    buttonBlocks = data.buttonBlocks || [];
+    priceBlocks  = data.priceBlocks  || [];
+    return true;
+  } catch(e){ return false; }
+}
+
+// ── Range helpers ─────────────────────────────────────────────
+function updateRangeVal(rangeId, valId, suffix) {
+  const v = document.getElementById(rangeId).value;
+  document.getElementById(valId).textContent = v + suffix;
+}
+
+function syncColorText(colorId, textId) {
+  document.getElementById(textId).value = document.getElementById(colorId).value;
+}
+function syncColorPicker(textId, colorId) {
+  const v = document.getElementById(textId).value;
+  if(/^#[0-9A-Fa-f]{6}$/.test(v)) document.getElementById(colorId).value = v;
+}
+
+// ── Config panel switching ────────────────────────────────────
+function switchConfig(targetId, navEl) {
+  document.querySelectorAll('.config-section').forEach(s => s.classList.remove('active'));
+  const t = document.getElementById(targetId);
+  if(t) t.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if(navEl) { navEl.classList.add('active'); }
+  else {
+    const n = document.querySelector('[data-target="' + targetId + '"]');
+    if(n) n.classList.add('active');
+  }
+}
+
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if(el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ══════════════════════════════════════════════════════════════
+// PREVIEW UPDATERS
+// ══════════════════════════════════════════════════════════════
+function g(id) { return document.getElementById(id); }
+function val(id) { return g(id) ? g(id).value : ''; }
+function checked(id) { return g(id) ? g(id).checked : false; }
+
+function getHeadingFont() { return val('g-heading-font'); }
+function getBodyFont()    { return val('g-body-font'); }
+function getInkColor()    { return val('g-color-ink'); }
+
+function getElFont(hkey) {
+  // Returns the font to use: element override if set, otherwise global heading font
+  const override = val(hkey + '-font');
+  return (override && override !== 'inherit') ? override : getHeadingFont();
+}
+
+// ── SPEC STRIP HELPERS ─────────────────────────────────────────
+function fontName(v) {
+  if(!v || v === 'inherit') return '';
+  return v.replace(/['"]/g,'').split(',')[0].trim();
+}
+function weightLabel(w) {
+  const map = { '300':'300 · Light', '400':'400 · Regular', '500':'500 · Medium', '600':'600 · SemiBold', '700':'700 · Bold' };
+  return map[String(w)] || String(w);
+}
+function spec(label, value, swatch) {
+  if(value === '' || value == null || value === false) return '';
+  if(swatch) {
+    return `<span class="spec spec-swatch" style="--swatch:${value}"><b>${label}</b><code>${value}</code></span>`;
+  }
+  return `<span class="spec"><b>${label}</b><code>${value}</code></span>`;
+}
+function renderSpecs(targetId, items) {
+  const el = g(targetId);
+  if(!el) return;
+  el.innerHTML = items.filter(Boolean).join('');
+}
+
+function applyHeadingStyle(el, size, weight, lh, upper, font) {
+  if(!el) return;
+  el.style.fontFamily = font || getHeadingFont();
+  el.style.fontSize   = size + 'px';
+  el.style.fontWeight = weight;
+  el.style.lineHeight = lh;
+  el.style.textTransform = upper ? 'uppercase' : '';
+  el.style.color = getInkColor();
+}
+
+function updateEl(key) {
+  const hf = getHeadingFont();
+  const bf = getBodyFont();
+  const ink = getInkColor();
+
+  if(key === 'h1') {
+    const s = val('h1-size'), ms = val('h1-mobsize'), w = val('h1-weight'), lh = val('h1-lh'), u = checked('h1-upper'), f = getElFont('h1');
+    applyHeadingStyle(g('preview-h1'), s, w, lh, u, f);
+    applyHeadingStyle(g('preview-h1-mob'), ms, w, lh, u, f);
+    g('preview-h1').textContent = val('h1-sample');
+    g('preview-h1-mob').textContent = val('h1-sample');
+    g('desc-h1').textContent = val('h1-desc');
+    g('meta-h1').textContent = s+'px desktop · '+ms+'px mobile · '+w+(u?' · UC':'');
+    g('meta-h1-d').textContent = s+'px'; g('meta-h1-m').textContent = ms+'px';
+    renderSpecs('specs-h1', [
+      spec('Tag','&lt;h1&gt;'),
+      spec('Font', fontName(f)),
+      spec('Desktop', s+'px'),
+      spec('Mobile', ms+'px'),
+      spec('Weight', weightLabel(w)),
+      spec('Line-height', lh),
+      spec('Transform', u ? 'uppercase' : 'none'),
+      spec('Color', getInkColor(), true)
+    ]);
+  }
+  else if(key === 'h2') {
+    const s = val('h2-size'), ms = val('h2-mobsize'), w = val('h2-weight'), lh = val('h2-lh'), u = checked('h2-upper'), f = getElFont('h2');
+    applyHeadingStyle(g('preview-h2'), s, w, lh, u, f);
+    applyHeadingStyle(g('preview-h2-mob'), ms, w, lh, u, f);
+    g('preview-h2').textContent = val('h2-sample');
+    g('preview-h2-mob').textContent = val('h2-sample');
+    g('desc-h2').textContent = val('h2-desc');
+    g('meta-h2').textContent = s+'px desktop · '+ms+'px mobile · '+w+(u?' · UC':'');
+    g('meta-h2-d').textContent = s+'px'; g('meta-h2-m').textContent = ms+'px';
+    renderSpecs('specs-h2', [
+      spec('Tag','&lt;h2&gt;'),
+      spec('Font', fontName(f)),
+      spec('Desktop', s+'px'),
+      spec('Mobile', ms+'px'),
+      spec('Weight', weightLabel(w)),
+      spec('Line-height', lh),
+      spec('Transform', u ? 'uppercase' : 'none'),
+      spec('Color', getInkColor(), true)
+    ]);
+  }
+  else if(key === 'h3') {
+    const s = val('h3-size'), ms = val('h3-mobsize'), w = val('h3-weight'), lh = val('h3-lh'), u = checked('h3-upper'), f = getElFont('h3');
+    applyHeadingStyle(g('preview-h3'), s, w, lh, u, f);
+    applyHeadingStyle(g('preview-h3-mob'), ms, w, lh, u, f);
+    g('preview-h3').textContent = val('h3-sample');
+    g('preview-h3-mob').textContent = val('h3-sample');
+    g('desc-h3').textContent = val('h3-desc');
+    g('meta-h3').textContent = s+'px desktop · '+ms+'px mobile · '+w+(u?' · UC':'');
+    g('meta-h3-d').textContent = s+'px'; g('meta-h3-m').textContent = ms+'px';
+    renderSpecs('specs-h3', [
+      spec('Tag','&lt;h3&gt;'),
+      spec('Font', fontName(f)),
+      spec('Desktop', s+'px'),
+      spec('Mobile', ms+'px'),
+      spec('Weight', weightLabel(w)),
+      spec('Line-height', lh),
+      spec('Transform', u ? 'uppercase' : 'none'),
+      spec('Color', getInkColor(), true)
+    ]);
+  }
+  else if(key === 'h4') {
+    const s = val('h4-size'), ms = val('h4-mobsize'), w = val('h4-weight'), lh = val('h4-lh'), u = checked('h4-upper'), f = getElFont('h4');
+    applyHeadingStyle(g('preview-h4'), s, w, lh, u, f);
+    applyHeadingStyle(g('preview-h4-mob'), ms, w, lh, u, f);
+    g('preview-h4').textContent = val('h4-sample');
+    g('preview-h4-mob').textContent = val('h4-sample');
+    g('desc-h4').textContent = val('h4-desc');
+    g('meta-h4').textContent = s+'px desktop · '+ms+'px mobile · '+w+(u?' · UC':'');
+    g('meta-h4-d').textContent = s+'px'; g('meta-h4-m').textContent = ms+'px';
+    renderSpecs('specs-h4', [
+      spec('Tag','&lt;h4&gt;'),
+      spec('Font', fontName(f)),
+      spec('Desktop', s+'px'),
+      spec('Mobile', ms+'px'),
+      spec('Weight', weightLabel(w)),
+      spec('Line-height', lh),
+      spec('Transform', u ? 'uppercase' : 'none'),
+      spec('Color', getInkColor(), true)
+    ]);
+  }
+  else if(key === 'body') {
+    const s = val('body-size'), w = val('body-weight'), lh = val('body-lh'), u = checked('body-upper');
+    const el = g('preview-body');
+    el.style.fontFamily = bf; el.style.fontSize = s+'px'; el.style.fontWeight = w;
+    el.style.lineHeight = lh; el.style.textTransform = u?'uppercase':''; el.style.color = ink;
+    el.textContent = val('body-sample');
+    g('desc-body').textContent = val('body-desc');
+    g('meta-body').textContent = s+'px · '+w+' · LH '+lh;
+    renderSpecs('specs-body', [
+      spec('Tag','&lt;p&gt;'),
+      spec('Font', fontName(bf)),
+      spec('Size', s+'px'),
+      spec('Weight', weightLabel(w)),
+      spec('Line-height', lh),
+      spec('Transform', u ? 'uppercase' : 'none'),
+      spec('Color', ink, true)
+    ]);
+  }
+  else if(key === 'bodysm') {
+    const s = val('bodysm-size'), w = val('bodysm-weight'), lh = val('bodysm-lh');
+    const el = g('preview-bodysm');
+    el.style.fontFamily = bf; el.style.fontSize = s+'px'; el.style.fontWeight = w;
+    el.style.lineHeight = lh; el.style.color = ink;
+    el.textContent = val('bodysm-sample');
+    g('desc-bodysm').textContent = val('bodysm-desc');
+    g('meta-bodysm').textContent = s+'px · '+w+' · LH '+lh;
+    renderSpecs('specs-bodysm', [
+      spec('Class','.body-sm'),
+      spec('Font', fontName(bf)),
+      spec('Size', s+'px'),
+      spec('Weight', weightLabel(w)),
+      spec('Line-height', lh),
+      spec('Color', ink, true)
+    ]);
+  }
+  else if(key === 'caption') {
+    const s = val('caption-size'), w = val('caption-weight'), lh = val('caption-lh'), u = checked('caption-upper');
+    const el = g('preview-caption');
+    el.style.fontFamily = bf; el.style.fontSize = s+'px'; el.style.fontWeight = w;
+    el.style.lineHeight = lh; el.style.textTransform = u?'uppercase':''; el.style.color = ink;
+    el.textContent = val('caption-sample');
+    g('desc-caption').textContent = val('caption-desc');
+    g('meta-caption').textContent = s+'px · '+w+' · italic';
+    renderSpecs('specs-caption', [
+      spec('Tag','&lt;caption&gt;'),
+      spec('Font', fontName(bf)),
+      spec('Size', s+'px'),
+      spec('Weight', weightLabel(w)),
+      spec('Line-height', lh),
+      spec('Style','italic'),
+      spec('Transform', u ? 'uppercase' : 'none'),
+      spec('Color', ink, true)
+    ]);
+  }
+  else if(key === 'anchor') {
+    const s = val('anchor-size'), w = val('anchor-weight'), u = checked('anchor-upper');
+    const c = val('anchor-color'), hc = val('anchor-hover-color'), d = val('anchor-deco');
+    const el = g('preview-anchor');
+    el.style.fontFamily = bf; el.style.fontSize = s+'px'; el.style.fontWeight = w;
+    el.style.color = c; el.style.textDecoration = d; el.style.textTransform = u?'uppercase':'';
+    el.textContent = val('anchor-sample');
+    el.onmouseenter = () => { el.style.color = hc; el.style.textDecoration = 'none'; };
+    el.onmouseleave = () => { el.style.color = c; el.style.textDecoration = d; };
+    g('desc-anchor').textContent = val('anchor-desc');
+    g('meta-anchor').textContent = s+'px · '+w+' · '+d;
+    renderSpecs('specs-anchor', [
+      spec('Tag','&lt;a&gt;'),
+      spec('Font', fontName(bf)),
+      spec('Size', s+'px'),
+      spec('Weight', weightLabel(w)),
+      spec('Decoration', d),
+      spec('Transform', u ? 'uppercase' : 'none'),
+      spec('Color', c, true),
+      spec('Hover', hc, true)
+    ]);
+  }
+  else if(key === 'nav') {
+    const s = val('nav-size'), w = val('nav-weight'), t = val('nav-tracking'), u = checked('nav-upper');
+    const el = g('preview-nav');
+    el.style.fontFamily = bf; el.style.fontSize = s+'px'; el.style.fontWeight = w;
+    el.style.letterSpacing = (parseInt(t)/100)+'em'; el.style.textTransform = u?'uppercase':'';
+    el.style.color = ink;
+    el.textContent = val('nav-sample');
+    g('desc-nav').textContent = val('nav-desc');
+    g('meta-nav').textContent = s+'px · '+w+(u?' · UC':'');
+    renderSpecs('specs-nav', [
+      spec('Tag','&lt;nav&gt;'),
+      spec('Font', fontName(bf)),
+      spec('Size', s+'px'),
+      spec('Weight', weightLabel(w)),
+      spec('Tracking', (parseInt(t)/100).toFixed(2)+'em'),
+      spec('Transform', u ? 'uppercase' : 'none'),
+      spec('Color', ink, true)
+    ]);
+  }
+  else if(key === 'badge') {
+    const s = val('badge-size'), w = val('badge-weight'), bg = val('badge-bg'), c = val('badge-color');
+    const r = val('badge-radius') || '20';
+    const mwRaw = parseInt(val('badge-maxwidth') || '0');
+    const el = g('preview-badge');
+    el.style.fontFamily = bf; el.style.fontSize = s+'px'; el.style.fontWeight = w;
+    el.style.backgroundColor = bg; el.style.color = c;
+    el.style.borderRadius = r + 'px';
+    el.style.maxWidth = mwRaw > 0 ? mwRaw + 'px' : '';
+    el.textContent = val('badge-sample');
+    // update the range display for maxwidth: show "Auto" when 0
+    const mwVal = g('badge-maxwidth-val');
+    if(mwVal) mwVal.textContent = mwRaw > 0 ? mwRaw + 'px' : 'Auto';
+    g('desc-badge').textContent = val('badge-desc');
+    g('meta-badge').textContent = s+'px · '+w+' · uppercase · R'+r+'px';
+    renderSpecs('specs-badge', [
+      spec('Font', fontName(bf)),
+      spec('Size', s+'px'),
+      spec('Weight', weightLabel(w)),
+      spec('Transform','uppercase'),
+      spec('Padding','3px 10px'),
+      spec('Radius', r+'px'),
+      spec('Max-width', mwRaw>0 ? mwRaw+'px' : 'auto'),
+      spec('Background', bg, true),
+      spec('Text', c, true)
+    ]);
+  }
+  else if(key === 'formlbl') {
+    const s = val('formlbl-size'), w = val('formlbl-weight'), u = checked('formlbl-upper');
+    const el = g('preview-formlbl');
+    el.style.fontFamily = bf; el.style.fontSize = s+'px'; el.style.fontWeight = w;
+    el.style.textTransform = u?'uppercase':''; el.style.color = ink;
+    el.textContent = val('formlbl-sample');
+    g('desc-formlbl').textContent = val('formlbl-desc');
+    g('meta-formlbl').textContent = s+'px · '+w;
+    renderSpecs('specs-formlbl', [
+      spec('Tag','&lt;label&gt;'),
+      spec('Font', fontName(bf)),
+      spec('Size', s+'px'),
+      spec('Weight', weightLabel(w)),
+      spec('Transform', u ? 'uppercase' : 'none'),
+      spec('Color', ink, true)
+    ]);
+  }
+  else if(key === 'footer') {
+    const s = val('footer-size'), w = val('footer-weight'), lh = val('footer-lh');
+    const el = g('preview-footer');
+    el.style.fontFamily = bf; el.style.fontSize = s+'px'; el.style.fontWeight = w;
+    el.style.lineHeight = lh; el.style.color = ink;
+    el.textContent = val('footer-sample');
+    g('desc-footer').textContent = val('footer-desc');
+    g('meta-footer').textContent = s+'px · '+w+' · LH '+lh;
+    renderSpecs('specs-footer', [
+      spec('Tag','&lt;footer&gt;'),
+      spec('Font', fontName(bf)),
+      spec('Size', s+'px'),
+      spec('Weight', weightLabel(w)),
+      spec('Line-height', lh),
+      spec('Color', ink, true)
+    ]);
+  }
+  renderButtonPreviews();
+  renderPricePreviews();
+}
+
+function updateAll() {
+  // store info
+  g('preview-store-name').textContent = val('g-store-name');
+  g('preview-tagline').textContent = val('g-tagline');
+  const hfVal = val('g-heading-font');
+  const bfVal = val('g-body-font');
+  g('preview-hfont-name').style.fontFamily = hfVal;
+  g('preview-hfont-name').textContent = hfVal.replace(/['"]/g,'').split(',')[0];
+  g('preview-bfont-name').style.fontFamily = bfVal;
+  g('preview-bfont-name').textContent = bfVal.replace(/['"]/g,'').split(',')[0];
+
+  ['h1','h2','h3','h4','body','bodysm','caption','anchor','nav','badge','formlbl','footer'].forEach(k => updateEl(k));
+  renderButtonPreviews();
+  renderPricePreviews();
+}
+
+// ══════════════════════════════════════════════════════════════
+// BUTTON BLOCKS
+// ══════════════════════════════════════════════════════════════
+function newButtonBlock() {
+  return {
+    id: 'btn_' + Date.now(),
+    label: 'Primary button',
+    text: 'Add to cart',
+    desc: 'Main call-to-action. Use on product pages for Add to Cart and on landing pages for primary actions.',
+    size: 14, weight: '700', upper: true,
+    radius: 3, padV: 12, padH: 28,
+    bg: '#1a1a1a', color: '#ffffff', border: '#1a1a1a', borderW: 0,
+    bgHover: '#333333', colorHover: '#ffffff', borderHover: '#333333'
+  };
+}
+
+function addButtonBlock() {
+  const b = newButtonBlock();
+  buttonBlocks.push(b);
+  activeBtnId = b.id;
+  save();
+  renderButtonBlocks();
+  renderButtonPreviews();
+  editButtonBlock(b.id);
+}
+
+function deleteButtonBlock(id) {
+  buttonBlocks = buttonBlocks.filter(b => b.id !== id);
+  if(activeBtnId === id) activeBtnId = null;
+  save();
+  renderButtonBlocks();
+  renderButtonPreviews();
+  g('btn-edit-panel').classList.remove('open');
+  g('btn-edit-panel').innerHTML = '';
+}
+
+function renderButtonBlocks() {
+  const list = g('btn-blocks-list');
+  list.innerHTML = '';
+  buttonBlocks.forEach(b => {
+    const div = document.createElement('div');
+    div.className = 'block-item' + (activeBtnId === b.id ? ' active' : '');
+    div.innerHTML = `<div><div class="block-item-name">${b.label}</div><div class="block-item-type">Button</div></div>
+      <div class="block-actions">
+        <button class="block-del" onclick="deleteButtonBlock('${b.id}');event.stopPropagation()">✕</button>
+      </div>`;
+    div.onclick = () => editButtonBlock(b.id);
+    list.appendChild(div);
+  });
+}
+
+function editButtonBlock(id) {
+  activeBtnId = id;
+  const b = buttonBlocks.find(x => x.id === id);
+  if(!b) return;
+  renderButtonBlocks();
+  const panel = g('btn-edit-panel');
+  panel.classList.add('open');
+  panel.innerHTML = `
+    <div class="config-title" style="margin-bottom:12px;">Edit: ${b.label}</div>
+    ${cfgText('Variant name','eb-label',b.label,'updateBtnProp("'+id+'","label",this.value)')}
+    ${cfgText('Button text','eb-text',b.text,'updateBtnProp("'+id+'","text",this.value)')}
+    ${cfgTextarea('Usage description','eb-desc',b.desc,'updateBtnProp("'+id+'","desc",this.value)')}
+    <div class="cfg-separator">Typography</div>
+    ${cfgRangeField('Font size','eb-size',b.size,11,24,1,'px','updateBtnPropRange("'+id+'","size","eb-size","eb-size-val","px")')}
+    ${cfgSelect('Font weight','eb-weight',b.weight,[['400','400 Regular'],['500','500 Medium'],['600','600 SemiBold'],['700','700 Bold']],'updateBtnProp("'+id+'","weight",this.value)')}
+    ${cfgCheck('Uppercase','eb-upper',b.upper,'updateBtnPropCheck("'+id+'","upper","eb-upper")')}
+    <div class="cfg-separator">Shape</div>
+    ${cfgRangeField('Border radius','eb-radius',b.radius,0,50,1,'px','updateBtnPropRange("'+id+'","radius","eb-radius","eb-radius-val","px")')}
+    ${cfgRangeField('Padding vertical','eb-padV',b.padV,6,28,1,'px','updateBtnPropRange("'+id+'","padV","eb-padV","eb-padV-val","px")')}
+    ${cfgRangeField('Padding horizontal','eb-padH',b.padH,12,60,2,'px','updateBtnPropRange("'+id+'","padH","eb-padH","eb-padH-val","px")')}
+    <div class="cfg-separator">Default colours</div>
+    ${cfgColorField('Background','eb-bg',b.bg,'updateBtnColor("'+id+'","bg","eb-bg","eb-bg-txt")')}
+    ${cfgColorField('Text colour','eb-color',b.color,'updateBtnColor("'+id+'","color","eb-color","eb-color-txt")')}
+    ${cfgColorField('Border colour','eb-border',b.border,'updateBtnColor("'+id+'","border","eb-border","eb-border-txt")')}
+    ${cfgRangeField('Border thickness','eb-borderW',b.borderW,0,4,1,'px','updateBtnPropRange("'+id+'","borderW","eb-borderW","eb-borderW-val","px")')}
+    <div class="cfg-separator">Hover colours</div>
+    ${cfgColorField('Background hover','eb-bgHover',b.bgHover,'updateBtnColor("'+id+'","bgHover","eb-bgHover","eb-bgHover-txt")')}
+    ${cfgColorField('Text hover','eb-colorHover',b.colorHover,'updateBtnColor("'+id+'","colorHover","eb-colorHover","eb-colorHover-txt")')}
+    ${cfgColorField('Border hover','eb-borderHover',b.borderHover,'updateBtnColor("'+id+'","borderHover","eb-borderHover","eb-borderHover-txt")')}
+  `;
+}
+
+function updateBtnProp(id, key, val) {
+  const b = buttonBlocks.find(x => x.id === id);
+  if(b) { b[key] = val; renderButtonPreviews(); save(); }
+  if(key === 'label') renderButtonBlocks();
+}
+function updateBtnPropRange(id, key, rangeId, valId, suffix) {
+  const r = document.getElementById(rangeId);
+  if(!r) return;
+  const v = r.value;
+  const span = document.getElementById(valId);
+  if(span) span.textContent = v+suffix;
+  const b = buttonBlocks.find(x => x.id === id);
+  if(b) { b[key] = parseInt(v, 10); renderButtonPreviews(); save(); }
+}
+function updateBtnPropCheck(id, key, checkId) {
+  const box = document.getElementById(checkId);
+  const b = buttonBlocks.find(x => x.id === id);
+  if(b && box) { b[key] = box.checked; renderButtonPreviews(); save(); }
+}
+function updateBtnColor(id, key, colorId, textId) {
+  const picker = document.getElementById(colorId);
+  if(!picker) return;
+  const c = picker.value;
+  const ti = document.getElementById(textId);
+  if(ti) ti.value = c;
+  const b = buttonBlocks.find(x => x.id === id);
+  if(b) { b[key] = c; renderButtonPreviews(); save(); }
+}
+
+function renderButtonPreviews() {
+  const area = g('buttons-preview-area');
+  if(!buttonBlocks.length) {
+    area.innerHTML = '<div class="el-card" style="padding:24px;text-align:center;color:var(--ink-light);font-size:13px;">No button variants yet — click <strong>Buttons</strong> in the sidebar and add one.</div>';
+    return;
+  }
+  area.innerHTML = '';
+  const bf = getBodyFont();
+  buttonBlocks.forEach(b => {
+    const btnStyle = `font-family:${bf};font-size:${b.size}px;font-weight:${b.weight};
+      text-transform:${b.upper?'uppercase':'none'};
+      padding:${b.padV}px ${b.padH}px;border-radius:${b.radius}px;
+      background:${b.bg};color:${b.color};
+      border:${b.borderW}px solid ${b.border};
+      cursor:pointer;display:inline-block;text-decoration:none;
+      transition:background .2s,color .2s;`;
+    const card = document.createElement('div');
+    card.className = 'el-card';
+    card.innerHTML = `
+      <div class="el-card-header" onclick="switchConfig('cfg-buttons',document.querySelector('[data-target=cfg-buttons]'));editButtonBlock('${b.id}')">
+        <span class="el-card-tag">${b.label}</span>
+        <span class="el-card-meta">${b.size}px · ${b.weight}${b.upper?' · UC':''} · R${b.radius}</span>
+        <span class="el-card-toggle">← edit</span>
+      </div>
+      <div class="el-card-body">
+        <div class="el-preview">
+          <div class="btn-preview-wrap">
+            <a href="#" onclick="return false;" style="${btnStyle}"
+              onmouseenter="this.style.background='${b.bgHover}';this.style.color='${b.colorHover}';this.style.borderColor='${b.borderHover}'"
+              onmouseleave="this.style.background='${b.bg}';this.style.color='${b.color}';this.style.borderColor='${b.border}'"
+            >${b.upper?b.text.toUpperCase():b.text}</a>
+          </div>
+        </div>
+        <div class="el-info"><div class="el-info-label">When to use</div><div class="el-info-desc">${b.desc}</div></div>
+        <div class="el-specs">
+          ${spec('Tag','&lt;button&gt;')}
+          ${spec('Font', fontName(bf))}
+          ${spec('Size', b.size+'px')}
+          ${spec('Weight', weightLabel(b.weight))}
+          ${spec('Transform', b.upper ? 'uppercase' : 'none')}
+          ${spec('Padding', b.padV+'px '+b.padH+'px')}
+          ${spec('Radius', b.radius+'px')}
+          ${spec('Border', b.borderW+'px solid')}
+          ${spec('BG', b.bg, true)}
+          ${spec('Text', b.color, true)}
+          ${spec('BG hover', b.bgHover, true)}
+          ${spec('Text hover', b.colorHover, true)}
+          ${b.borderW>0 ? spec('Border colour', b.border, true) : ''}
+          ${b.borderW>0 ? spec('Border hover', b.borderHover, true) : ''}
+        </div>
+      </div>`;
+    area.appendChild(card);
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+// PRICE BLOCKS
+// ══════════════════════════════════════════════════════════════
+function newPriceBlock() {
+  return {
+    id: 'pr_' + Date.now(),
+    label: 'Selling price', sample: '425.00',
+    desc: 'Primary selling price displayed on product detail pages and collection cards.',
+    size: 24, weight: '700', color: '#1a1a1a',
+    upper: false, strike: false, decimals: true,
+    badge: false, badgeText: '21% OFF', badgeSize: 14, badgeWeight: '600', badgeColor: '#cc0000'
+  };
+}
+
+function addPriceBlock() {
+  const p = newPriceBlock();
+  priceBlocks.push(p);
+  activePriceId = p.id;
+  save();
+  renderPriceBlocks();
+  renderPricePreviews();
+  editPriceBlock(p.id);
+}
+
+function deletePriceBlock(id) {
+  priceBlocks = priceBlocks.filter(p => p.id !== id);
+  if(activePriceId === id) activePriceId = null;
+  save();
+  renderPriceBlocks();
+  renderPricePreviews();
+  g('price-edit-panel').classList.remove('open');
+  g('price-edit-panel').innerHTML = '';
+}
+
+function renderPriceBlocks() {
+  const list = g('price-blocks-list');
+  list.innerHTML = '';
+  priceBlocks.forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'block-item' + (activePriceId === p.id ? ' active' : '');
+    div.innerHTML = `<div><div class="block-item-name">${p.label}</div><div class="block-item-type">Price</div></div>
+      <div class="block-actions">
+        <button class="block-del" onclick="deletePriceBlock('${p.id}');event.stopPropagation()">✕</button>
+      </div>`;
+    div.onclick = () => editPriceBlock(p.id);
+    list.appendChild(div);
+  });
+}
+
+function editPriceBlock(id) {
+  activePriceId = id;
+  const p = priceBlocks.find(x => x.id === id);
+  if(!p) return;
+  renderPriceBlocks();
+  const panel = g('price-edit-panel');
+  panel.classList.add('open');
+  panel.innerHTML = `
+    <div class="config-title" style="margin-bottom:12px;">Edit: ${p.label}</div>
+    ${cfgText('Variant name','ep-label',p.label,'updatePriceProp("'+id+'","label",this.value)')}
+    ${cfgText('Sample value (no £)','ep-sample',p.sample,'updatePriceProp("'+id+'","sample",this.value)')}
+    ${cfgTextarea('Usage description','ep-desc',p.desc,'updatePriceProp("'+id+'","desc",this.value)')}
+    <div class="cfg-separator">Typography</div>
+    ${cfgRangeField('Font size','ep-size',p.size,14,48,1,'px','updatePricePropRange("'+id+'","size","ep-size","ep-size-val","px")')}
+    ${cfgSelect('Font weight','ep-weight',p.weight,[['400','400 Regular'],['600','600 SemiBold'],['700','700 Bold']],'updatePriceProp("'+id+'","weight",this.value)')}
+    ${cfgColorField('Price colour','ep-color',p.color,'updatePriceColor("'+id+'","color","ep-color","ep-color-txt")')}
+    ${cfgCheck('Uppercase','ep-upper',p.upper,'updatePricePropCheck("'+id+'","upper","ep-upper")')}
+    ${cfgCheck('Strikethrough','ep-strike',p.strike,'updatePricePropCheck("'+id+'","strike","ep-strike")')}
+    ${cfgCheck('Show decimals','ep-decimals',p.decimals,'updatePricePropCheck("'+id+'","decimals","ep-decimals")')}
+    <div class="cfg-separator">Sale badge</div>
+    ${cfgCheck('Show sale badge','ep-badge',p.badge,'updatePricePropCheck("'+id+'","badge","ep-badge")')}
+    ${cfgText('Badge text','ep-badgeText',p.badgeText,'updatePriceProp("'+id+'","badgeText",this.value)')}
+    ${cfgRangeField('Badge font size','ep-badgeSize',p.badgeSize,10,28,1,'px','updatePricePropRange("'+id+'","badgeSize","ep-badgeSize","ep-badgeSize-val","px")')}
+    ${cfgSelect('Badge font weight','ep-badgeWeight',p.badgeWeight,[['400','400 Regular'],['600','600 SemiBold'],['700','700 Bold']],'updatePriceProp("'+id+'","badgeWeight",this.value)')}
+    ${cfgColorField('Badge colour','ep-badgeColor',p.badgeColor,'updatePriceColor("'+id+'","badgeColor","ep-badgeColor","ep-badgeColor-txt")')}
+  `;
+}
+
+function updatePriceProp(id, key, v) {
+  const p = priceBlocks.find(x => x.id === id);
+  if(p) { p[key] = v; renderPricePreviews(); save(); }
+  if(key === 'label') renderPriceBlocks();
+}
+function updatePricePropRange(id, key, rangeId, valId, suffix) {
+  const r = document.getElementById(rangeId);
+  if(!r) return;
+  const v = r.value;
+  const span = document.getElementById(valId);
+  if(span) span.textContent = v+suffix;
+  const p = priceBlocks.find(x => x.id === id);
+  if(p) { p[key] = parseInt(v, 10); renderPricePreviews(); save(); }
+}
+function updatePricePropCheck(id, key, checkId) {
+  const box = document.getElementById(checkId);
+  const p = priceBlocks.find(x => x.id === id);
+  if(p && box) { p[key] = box.checked; renderPricePreviews(); save(); }
+}
+function updatePriceColor(id, key, colorId, textId) {
+  const picker = document.getElementById(colorId);
+  if(!picker) return;
+  const c = picker.value;
+  const ti = document.getElementById(textId);
+  if(ti) ti.value = c;
+  const p = priceBlocks.find(x => x.id === id);
+  if(p) { p[key] = c; renderPricePreviews(); save(); }
+}
+
+function renderPricePreviews() {
+  const area = g('prices-preview-area');
+  if(!priceBlocks.length) {
+    area.innerHTML = '<div class="el-card" style="padding:24px;text-align:center;color:var(--ink-light);font-size:13px;">No price variants yet — click <strong>Prices</strong> in the sidebar and add one.</div>';
+    return;
+  }
+  area.innerHTML = '';
+  const hf = getHeadingFont();
+  priceBlocks.forEach(p => {
+    const displayVal = p.decimals ? p.sample : p.sample.split('.')[0];
+    const priceStyle = `font-family:${hf};font-size:${p.size}px;font-weight:${p.weight};
+      color:${p.color};text-transform:${p.upper?'uppercase':'none'};
+      text-decoration:${p.strike?'line-through':'none'};display:inline;`;
+    const badgeStyle = p.badge ? `font-family:${getBodyFont()};font-size:${p.badgeSize}px;font-weight:${p.badgeWeight};color:${p.badgeColor};margin-left:8px;display:inline;` : '';
+    const card = document.createElement('div');
+    card.className = 'el-card';
+    card.innerHTML = `
+      <div class="el-card-header" onclick="switchConfig('cfg-prices',document.querySelector('[data-target=cfg-prices]'));editPriceBlock('${p.id}')">
+        <span class="el-card-tag">${p.label}</span>
+        <span class="el-card-meta">${p.size}px · ${p.weight}${p.strike?' · strikethrough':''}${!p.decimals?' · no decimals':''}</span>
+        <span class="el-card-toggle">← edit</span>
+      </div>
+      <div class="el-card-body">
+        <div class="el-preview">
+          <div class="price-preview-wrap">
+            <span style="${priceStyle}">£${displayVal}</span>
+            ${p.badge ? `<span style="${badgeStyle}">${p.badgeText}</span>` : ''}
+          </div>
+        </div>
+        <div class="el-info"><div class="el-info-label">When to use</div><div class="el-info-desc">${p.desc}</div></div>
+        <div class="el-specs">
+          ${spec('Font', fontName(hf))}
+          ${spec('Size', p.size+'px')}
+          ${spec('Weight', weightLabel(p.weight))}
+          ${spec('Transform', p.upper ? 'uppercase' : 'none')}
+          ${spec('Decimals', p.decimals ? 'shown' : 'hidden')}
+          ${spec('Strikethrough', p.strike ? 'yes' : 'no')}
+          ${spec('Colour', p.color, true)}
+          ${p.badge ? spec('Badge text', p.badgeText) : ''}
+          ${p.badge ? spec('Badge size', p.badgeSize+'px') : ''}
+          ${p.badge ? spec('Badge weight', weightLabel(p.badgeWeight)) : ''}
+          ${p.badge ? spec('Badge colour', p.badgeColor, true) : ''}
+        </div>
+      </div>`;
+    area.appendChild(card);
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+// MINI FORM HELPERS (for block edit panels)
+// ══════════════════════════════════════════════════════════════
+function cfgText(label, id, val, oninput) {
+  return `<div class="config-group"><label>${label}</label><input class="cfg-input" id="${id}" value="${escHtml(val)}" oninput="${oninput}"></div>`;
+}
+function cfgTextarea(label, id, val, oninput) {
+  return `<div class="config-group"><label>${label}</label><textarea class="cfg-textarea" id="${id}" oninput="${oninput}">${escHtml(val)}</textarea></div>`;
+}
+function cfgRangeField(label, id, val, min, max, step, suffix, oninput) {
+  return `<div class="config-group"><label>${label}</label>
+    <div class="cfg-range-wrap">
+      <input type="range" class="cfg-range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}" oninput="${oninput}">
+      <span class="cfg-range-val" id="${id}-val">${val}${suffix}</span>
+    </div></div>`;
+}
+function cfgSelect(label, id, curVal, opts, onchange) {
+  const optHtml = opts.map(([v,t]) => `<option value="${v}"${String(curVal)===String(v)?' selected':''}>${t}</option>`).join('');
+  return `<div class="config-group"><label>${label}</label><select class="cfg-select" id="${id}" onchange="${onchange}">${optHtml}</select></div>`;
+}
+function cfgCheck(label, id, curVal, onchange) {
+  return `<div class="config-group"><div class="cfg-check-group"><input type="checkbox" class="cfg-check" id="${id}" ${curVal?'checked':''} onchange="${onchange}"><span>${label}</span></div></div>`;
+}
+function cfgColorField(label, id, curVal, oninput) {
+  return `<div class="config-group"><label>${label}</label>
+    <div class="cfg-color-wrap">
+      <input type="color" class="cfg-color" id="${id}" value="${curVal}" oninput="${oninput};document.getElementById('${id}-txt').value=this.value">
+      <input class="cfg-color-text" id="${id}-txt" value="${curVal}" oninput="if(/^#[0-9A-Fa-f]{6}$/.test(this.value))document.getElementById('${id}').value=this.value;${oninput}">
+    </div></div>`;
+}
+function escHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// ══════════════════════════════════════════════════════════════
+// RESET
+// ══════════════════════════════════════════════════════════════
+function resetToDefaults() {
+  if(!confirm('Reset all settings to defaults?')) return;
+  localStorage.removeItem(LS_KEY);
+  buttonBlocks = []; priceBlocks = [];
+  const d = defaults();
+  Object.keys(d).forEach(k => {
+    if(k === 'buttonBlocks' || k === 'priceBlocks') return;
+    const el = document.getElementById(k);
+    if(!el) return;
+    if(el.type === 'checkbox') el.checked = d[k];
+    else el.value = d[k];
+  });
+  ['g-color-ink','g-color-accent','anchor-color','anchor-hover-color','badge-bg','badge-color'].forEach(id => {
+    const el = document.getElementById(id);
+    const t = document.getElementById(id+'-text');
+    if(el && t) t.value = el.value;
+  });
+  // Sync all range val displays
+  document.querySelectorAll('input[type=range]').forEach(r => {
+    const vid = r.id + '-val';
+    const vel = document.getElementById(vid);
+    if(vel) {
+      if(r.id === 'badge-maxwidth') vel.textContent = parseInt(r.value) > 0 ? r.value + 'px' : 'Auto';
+      else vel.textContent = r.value + (vel.textContent.replace(/[\d.]/g,'') || 'px');
+    }
+  });
+  renderButtonBlocks(); renderPriceBlocks();
+  updateAll();
+  showToast('Settings reset to defaults');
+}
+
+// ══════════════════════════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════════════════════════
+let toastTimer;
+function showToast(msg) {
+  const t = g('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// ══════════════════════════════════════════════════════════════
+// PDF EXPORT
+// ══════════════════════════════════════════════════════════════
+function downloadPDF() {
+  const btn = g('pdfBtn');
+  btn.textContent = 'Generating…'; btn.disabled = true;
+  g('loadingOverlay').classList.add('show');
+
+  setTimeout(() => {
+    try { buildPDF(); }
+    catch(e) { alert('PDF error: ' + e.message); console.error(e); }
+    finally {
+      btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download PDF`;
+      btn.disabled = false;
+      g('loadingOverlay').classList.remove('show');
+    }
+  }, 100);
+}
+
+function buildPDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+  const storeName = val('g-store-name');
+  const tagline   = val('g-tagline');
+  const hfName    = val('g-heading-font').replace(/['"]/g,'').split(',')[0];
+  const bfName    = val('g-body-font').replace(/['"]/g,'').split(',')[0];
+
+  const W = 210, M = 14, CW = W - M*2;
+  const LW = CW * 0.57, RW = CW * 0.40;
+  const C = {
+    black:   [17,16,16],
+    mid:     [80,80,80],
+    light:   [140,140,140],
+    faint:   [200,200,200],
+    border:  [229,229,229],
+    bg:      [249,249,248],
+    accent:  [17,16,16],
+    gold:    [139,92,246],
+    cyan:    [34,211,238],
+    white:   [255,255,255],
+  };
+
+  let y = M;
+
+  function hex(h){ h=h.replace('#',''); return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]; }
+  function sf(c){ doc.setFillColor(...c); }
+  function sd(c){ doc.setDrawColor(...c); }
+  function st(c){ doc.setTextColor(...c); }
+  function newPage(){ doc.addPage(); y = M; }
+  function guard(n){ if(y+n > 284) newPage(); }
+
+  function banner(title, num) {
+    guard(12);
+    if(y > M) y += 5;
+    sf([25,10,45]); sd([25,10,45]);
+    doc.rect(M, y, CW, 9, 'F');
+    // purple left accent
+    sf([139,92,246]);
+    doc.rect(M, y, 2, 9, 'F');
+    st(C.white); doc.setFontSize(7.5); doc.setFont('helvetica','bold');
+    doc.text(num + '.  ' + title.toUpperCase(), M+7, y+6.2);
+    y += 14;
+  }
+
+  // Pill-row spec renderer (used at the bottom of every element block)
+  // specs is an array of [label, value] or [label, value, swatchHex]
+  function drawSpecPills(specs, startX, startY, maxWidth) {
+    const items = specs.filter(s => s && s[1] !== '' && s[1] != null && s[1] !== false);
+    if(!items.length) return startY;
+    // section header
+    sf([245,243,252]); sd([229,225,245]);
+    doc.rect(startX, startY, maxWidth, 4.6, 'FD');
+    st([139,92,246]); doc.setFontSize(5.4); doc.setFont('helvetica','bold');
+    doc.text('SPECIFICATIONS', startX+2, startY+3.2);
+
+    let cx = startX;
+    let cy = startY + 6.4;
+    const pillH = 5;
+    const padX = 2;
+    items.forEach(([lbl, valueRaw, swatch]) => {
+      const value = String(valueRaw);
+      doc.setFontSize(5.6); doc.setFont('helvetica','bold');
+      const lblText = lbl.toUpperCase() + ' ';
+      const lblW = doc.getTextWidth(lblText);
+      doc.setFont('helvetica','normal');
+      const valW = doc.getTextWidth(value);
+      const swW = swatch ? 4 : 0;
+      const pillW = padX*2 + swW + lblW + valW;
+      if(cx + pillW > startX + maxWidth) { cx = startX; cy += pillH + 1.2; }
+      // pill bg
+      sf([255,255,255]); sd([222,222,234]);
+      doc.roundedRect(cx, cy, pillW, pillH, 1.2, 1.2, 'FD');
+      let tx = cx + padX;
+      if(swatch) {
+        try { sf(hex(swatch)); } catch(e) { sf(C.faint); }
+        sd([200,200,210]);
+        doc.rect(tx, cy+1, 2.5, 3, 'FD');
+        tx += swW;
+      }
+      doc.setFontSize(5.6); doc.setFont('helvetica','bold'); st([139,92,246]);
+      doc.text(lblText, tx, cy+3.3);
+      tx += lblW;
+      doc.setFont('helvetica','normal'); st(C.black);
+      doc.text(value, tx, cy+3.3);
+      cx += pillW + 1.5;
+    });
+    return cy + pillH + 1.5;
+  }
+
+  function elementRow(opts) {
+    // opts: { tag, sampleText, descText, metaLeft, metaRight, specimenFn, specs }
+    const wrapped   = doc.setFontSize(7) || doc.splitTextToSize(opts.descText||'', RW-6);
+    const descLines = doc.splitTextToSize(opts.descText||'', RW-6);
+    const rowH = Math.max((opts.rowH || 28), descLines.length*3.5 + 14);
+
+    // estimate spec pills height (rough: 5px per pill row, assume 2-3 rows max)
+    const specsArr = (opts.specs || []).filter(s => s && s[1] !== '' && s[1] != null && s[1] !== false);
+    const estSpecRows = Math.ceil(specsArr.length / 5);
+    const specsBlockH = specsArr.length ? (6.4 + estSpecRows*6.5 + 3) : 0;
+
+    guard(rowH + specsBlockH + 10);
+
+    const rx = M, ry = y;
+    // Tag row
+    st(C.light); doc.setFontSize(6); doc.setFont('helvetica','normal');
+    doc.text(opts.tag.toUpperCase(), rx, ry+3.5);
+    if(opts.metaLeft) {
+      doc.text(opts.metaLeft, rx + LW + 2, ry + 3.5);
+    }
+
+    // Left specimen panel
+    sf(C.bg); sd(C.border); doc.rect(rx, ry+5, LW, rowH, 'FD');
+    if(opts.specimenFn) opts.specimenFn(rx+4, ry+5, LW-8, rowH);
+
+    // Right desc panel
+    sf(C.white); sd(C.border); doc.rect(rx+LW+2, ry+5, RW, rowH, 'FD');
+    doc.setFontSize(6); doc.setFont('helvetica','bold'); st(C.light);
+    doc.text('WHEN TO USE', rx+LW+5, ry+11);
+    doc.setFontSize(7); doc.setFont('helvetica','normal'); st(C.mid);
+    const dl = doc.splitTextToSize(opts.descText||'—', RW-7);
+    doc.text(dl.slice(0,8), rx+LW+5, ry+16);
+
+    y = ry + 5 + rowH + 1.5;
+
+    // Spec pill row spans full width
+    if(specsArr.length) {
+      y = drawSpecPills(opts.specs, rx, y, CW);
+    }
+    y += 5;
+  }
+
+  function headingRow(hkey, label) {
+    const s   = parseInt(val(hkey+'-size'));
+    const ms  = parseInt(val(hkey+'-mobsize'));
+    const w   = val(hkey+'-weight');
+    const lh  = val(hkey+'-lh');
+    const u   = checked(hkey+'-upper');
+    const txt = val(hkey+'-sample');
+    const desc= val(hkey+'-desc');
+    const fs  = Math.min(Math.round(s * 0.28), 22);
+    const fsMob = Math.min(Math.round(ms * 0.28), 18);
+    const bold  = parseInt(w) >= 600 ? 'bold' : 'normal';
+    const inkColor = val('g-color-ink');
+    const elFontVal = val(hkey+'-font');
+    const useFont = (elFontVal && elFontVal !== 'inherit')
+      ? elFontVal.replace(/['"]/g,'').split(',')[0].trim()
+      : hfName;
+
+    elementRow({
+      tag: label,
+      metaLeft: `Desktop: ${s}px  ·  Mobile: ${ms}px  ·  ${w}${u?' · UC':''}`,
+      descText: desc,
+      rowH: Math.max(30, fs*1.4 + fsMob*1.4 + 14),
+      specs: [
+        ['Tag', '<'+hkey+'>'],
+        ['Font', useFont],
+        ['Desktop', s+'px'],
+        ['Mobile', ms+'px'],
+        ['Weight', weightLabel(w)],
+        ['Line-height', lh],
+        ['Transform', u ? 'uppercase' : 'none'],
+        ['Color', inkColor, inkColor]
+      ],
+      specimenFn(x, panelY, pw, ph) {
+        // Desktop pill + text
+        sf([232,240,254]); sd([232,240,254]);
+        doc.rect(x, panelY+3, 24, 4, 'F');
+        st([51,103,214]); doc.setFontSize(5); doc.setFont('helvetica','bold');
+        doc.text('DESKTOP  ' + s + 'px', x+2, panelY+6.2);
+
+        doc.setFontSize(fs); doc.setFont('helvetica', bold); st(C.black);
+        if(u) doc.text(txt.toUpperCase(), x, panelY+7+fs*0.38, {maxWidth:pw});
+        else doc.text(txt, x, panelY+7+fs*0.38, {maxWidth:pw});
+
+        const divY = panelY + 9 + fs*0.42;
+        sd(C.faint); doc.setLineDash([1,2]); doc.line(x, divY, x+pw, divY); doc.setLineDash([]);
+
+        sf([252,232,230]); sd([252,232,230]);
+        doc.rect(x, divY+2, 22, 4, 'F');
+        st([197,34,31]); doc.setFontSize(5); doc.setFont('helvetica','bold');
+        doc.text('MOBILE  ' + ms + 'px', x+2, divY+5.2);
+
+        doc.setFontSize(fsMob); doc.setFont('helvetica', bold); st(C.black);
+        if(u) doc.text(txt.toUpperCase(), x, divY+6+fsMob*0.38, {maxWidth:pw});
+        else doc.text(txt, x, divY+6+fsMob*0.38, {maxWidth:pw});
+      }
+    });
+  }
+
+  function bodyRow(idkey, label, bf, italic) {
+    const s   = parseInt(val(idkey+'-size'));
+    const w   = val(idkey+'-weight');
+    const lh  = val(idkey+'-lh') || '1.5';
+    const u   = checked(idkey+'-upper');
+    const txt = val(idkey+'-sample');
+    const desc= val(idkey+'-desc');
+    const fs  = Math.min(Math.round(s * 0.29), 12);
+    const bold = parseInt(w) >= 600 ? 'bold' : 'normal';
+    const inkColor = val('g-color-ink');
+
+    elementRow({
+      tag: label,
+      metaLeft: `${s}px · ${w} · LH ${lh}${italic?' · italic':''}${u?' · UC':''}`,
+      descText: desc,
+      rowH: 26,
+      specs: [
+        ['Font', bfName],
+        ['Size', s+'px'],
+        ['Weight', weightLabel(w)],
+        ['Line-height', lh],
+        italic ? ['Style', 'italic'] : null,
+        ['Transform', u ? 'uppercase' : 'none'],
+        ['Color', inkColor, inkColor]
+      ],
+      specimenFn(x, panelY, pw, ph) {
+        doc.setFontSize(fs);
+        doc.setFont('helvetica', italic ? (bold==='bold'?'bolditalic':'italic') : bold);
+        st(C.black);
+        const lines = doc.splitTextToSize(u ? txt.toUpperCase() : txt, pw);
+        doc.text(lines.slice(0,3), x, panelY + 8);
+      }
+    });
+  }
+
+  // ── COVER ──────────────────────────────────────────────────
+  sf(C.accent); doc.rect(0, 0, 210, 60, 'F');
+  // brand gradient bar (purple → cyan)
+  sf(C.gold); doc.rect(0, 56, 105, 4, 'F');
+  sf(C.cyan); doc.rect(105, 56, 105, 4, 'F');
+
+  st(C.white);
+  doc.setFontSize(8); doc.setFont('helvetica','bold');
+  st([139,92,246]);
+  doc.text('APPSDAPPS', M, 16);
+  st(C.white);
+  doc.setFontSize(26); doc.setFont('helvetica','bold');
+  doc.text(storeName, M, 28);
+  doc.setFontSize(11); doc.setFont('helvetica','normal');
+  st([180,180,200]);
+  doc.text(tagline, M, 37);
+  st(C.white);
+  doc.setFontSize(16); doc.setFont('helvetica','bold');
+  doc.text('Font Style Guide', M, 50);
+
+  // meta boxes
+  const metas = [
+    ['HEADING FONT', hfName],
+    ['BODY FONT', bfName],
+    ['GENERATED', new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})]
+  ];
+  let mx = M;
+  metas.forEach(([lbl, val]) => {
+    sf([40,40,40]); doc.rect(mx, 64, 56, 14, 'F');
+    st(C.light); doc.setFontSize(6); doc.setFont('helvetica','bold');
+    doc.text(lbl, mx+4, 69.5);
+    st(C.white); doc.setFontSize(8.5); doc.setFont('helvetica','bold');
+    doc.text(val, mx+4, 75);
+    mx += 60;
+  });
+
+  y = 88;
+
+  // ── SECTION 1: HEADINGS ────────────────────────────────────
+  banner('Headings', 1);
+  ['h1','h2','h3','h4'].forEach((h,i) => {
+    const labels = ['H1 — Page Title','H2 — Section Title','H3 — Sub-section','H4 — Card / Product Title'];
+    headingRow(h, labels[i]);
+  });
+
+  // ── SECTION 2: BODY ───────────────────────────────────────
+  banner('Body Copy', 2);
+  bodyRow('body', 'Body — Default', true, false);
+  bodyRow('bodysm', 'Body Small', true, false);
+  bodyRow('caption', 'Caption / Meta', true, true);
+
+  // ── SECTION 3: LINKS ──────────────────────────────────────
+  banner('Links & Navigation', 3);
+
+  // Anchor
+  const ac = val('anchor-size'), aw = val('anchor-weight'), acolor = val('anchor-color'), ahover = val('anchor-hover-color'), adeco = val('anchor-deco'), atxt = val('anchor-sample'), au = checked('anchor-upper');
+  elementRow({
+    tag: 'Anchor / Link',
+    metaLeft: `${ac}px · ${aw} · ${adeco}`,
+    descText: val('anchor-desc'),
+    rowH: 20,
+    specs: [
+      ['Tag', '<a>'],
+      ['Font', bfName],
+      ['Size', ac+'px'],
+      ['Weight', weightLabel(aw)],
+      ['Decoration', adeco],
+      ['Transform', au ? 'uppercase' : 'none'],
+      ['Color', acolor, acolor],
+      ['Hover', ahover, ahover]
+    ],
+    specimenFn(x, panelY, pw, ph) {
+      const fs = Math.min(parseInt(ac)*0.29, 11);
+      doc.setFontSize(fs); doc.setFont('helvetica','normal'); st(hex(acolor));
+      doc.text(atxt, x, panelY+8);
+      if(adeco !== 'none') {
+        const tw = doc.getTextWidth(atxt);
+        sd(hex(acolor));
+        if(adeco.includes('dotted')) { doc.setLineDash([0.5,1]); }
+        else if(adeco.includes('dashed')) { doc.setLineDash([1.5,1.5]); }
+        doc.line(x, panelY+9.5, x+tw, panelY+9.5);
+        doc.setLineDash([]);
+      }
+    }
+  });
+
+  // Nav
+  const ns = val('nav-size'), nw = val('nav-weight'), ntxt = val('nav-sample'), nu = checked('nav-upper'), ntrack = val('nav-tracking');
+  elementRow({
+    tag: 'Navigation',
+    metaLeft: `${ns}px · ${nw}`,
+    descText: val('nav-desc'),
+    rowH: 18,
+    specs: [
+      ['Tag', '<nav>'],
+      ['Font', bfName],
+      ['Size', ns+'px'],
+      ['Weight', weightLabel(nw)],
+      ['Tracking', (parseInt(ntrack||0)/100).toFixed(2)+'em'],
+      ['Transform', nu ? 'uppercase' : 'none'],
+      ['Color', val('g-color-ink'), val('g-color-ink')]
+    ],
+    specimenFn(x, panelY, pw, ph) {
+      const fs = Math.min(parseInt(ns)*0.29, 11);
+      doc.setFontSize(fs); doc.setFont('helvetica', nw==='600'?'bold':'normal'); st(C.black);
+      doc.text(nu ? ntxt.toUpperCase() : ntxt, x, panelY+8, {maxWidth:pw});
+    }
+  });
+
+  // ── SECTION 4: BUTTONS ────────────────────────────────────
+  if(buttonBlocks.length) {
+    banner('Buttons', 4);
+    buttonBlocks.forEach(b => {
+      const bw = 50, bh = 11;
+      elementRow({
+        tag: b.label,
+        metaLeft: `${b.size}px · ${b.weight}${b.upper?' · UC':''} · R${b.radius}`,
+        descText: b.desc || '',
+        rowH: 24,
+        specs: [
+          ['Tag', '<button>'],
+          ['Font', bfName],
+          ['Size', b.size+'px'],
+          ['Weight', weightLabel(b.weight)],
+          ['Transform', b.upper ? 'uppercase' : 'none'],
+          ['Padding', b.padV+'px '+b.padH+'px'],
+          ['Radius', b.radius+'px'],
+          ['Border', b.borderW+'px solid'],
+          ['BG', b.bg, b.bg],
+          ['Text', b.color, b.color],
+          ['BG hover', b.bgHover, b.bgHover],
+          ['Text hover', b.colorHover, b.colorHover],
+          b.borderW > 0 ? ['Border colour', b.border, b.border] : null,
+          b.borderW > 0 ? ['Border hover', b.borderHover, b.borderHover] : null
+        ],
+        specimenFn(x, panelY, pw, ph) {
+          sf(hex(b.bg)); sd(b.borderW>0?hex(b.border):hex(b.bg));
+          const br = Math.min(b.radius, 4);
+          doc.roundedRect(x+2, panelY+6, bw, bh, br, br, b.borderW>0?'FD':'F');
+          st(hex(b.color));
+          const bfs = Math.min(b.size*0.27, 7);
+          doc.setFontSize(bfs); doc.setFont('helvetica','bold');
+          doc.text(b.upper?b.text.toUpperCase():b.text, x+2+bw/2, panelY+6+bh/2+1, {align:'center'});
+        }
+      });
+    });
+  }
+
+  // ── SECTION 5: PRICES ─────────────────────────────────────
+  if(priceBlocks.length) {
+    banner('Product Pricing', 5);
+    priceBlocks.forEach(p => {
+      const displayVal = p.decimals ? p.sample : p.sample.split('.')[0];
+      const pfs = Math.min(Math.round(p.size * 0.3), 22);
+      const bold = parseInt(p.weight) >= 600 ? 'bold' : 'normal';
+      const pSpecs = [
+        ['Font', hfName],
+        ['Size', p.size+'px'],
+        ['Weight', weightLabel(p.weight)],
+        ['Transform', p.upper ? 'uppercase' : 'none'],
+        ['Decimals', p.decimals ? 'shown' : 'hidden'],
+        ['Strikethrough', p.strike ? 'yes' : 'no'],
+        ['Color', p.color, p.color]
+      ];
+      if(p.badge) {
+        pSpecs.push(['Badge text', p.badgeText]);
+        pSpecs.push(['Badge size', p.badgeSize+'px']);
+        pSpecs.push(['Badge weight', weightLabel(p.badgeWeight)]);
+        pSpecs.push(['Badge colour', p.badgeColor, p.badgeColor]);
+      }
+      elementRow({
+        tag: p.label,
+        metaLeft: `${p.size}px · ${p.weight}${p.strike?' · strike':''}${!p.decimals?' · no decimals':''}`,
+        descText: p.desc || '',
+        rowH: 24,
+        specs: pSpecs,
+        specimenFn(x, panelY, pw, ph) {
+          doc.setFontSize(pfs); doc.setFont('helvetica', bold); st(hex(p.color));
+          const pText = '£'+displayVal;
+          if(p.upper) doc.text(pText.toUpperCase(), x, panelY+15);
+          else doc.text(pText, x, panelY+15);
+          if(p.strike) {
+            const tw = doc.getTextWidth(pText);
+            sd(hex(p.color)); doc.line(x, panelY+13, x+tw, panelY+13);
+          }
+          if(p.badge) {
+            const bfs = Math.min(p.badgeSize*0.3, 8);
+            const tw = doc.getTextWidth(pText);
+            doc.setFontSize(bfs); doc.setFont('helvetica','bold'); st(hex(p.badgeColor));
+            doc.text(p.badgeText, x+tw+4, panelY+15);
+          }
+        }
+      });
+    });
+  }
+
+  // ── SECTION 6: UI ELEMENTS ────────────────────────────────
+  banner('UI Elements', buttonBlocks.length ? (priceBlocks.length ? 6 : 5) : (priceBlocks.length ? 5 : 4));
+
+  // Badge
+  const bgs = val('badge-size'), bgw = val('badge-weight'), bgbg = val('badge-bg'), bgc = val('badge-color'), bgtxt = val('badge-sample'), bgr = val('badge-radius'), bgmw = parseInt(val('badge-maxwidth')||'0');
+  elementRow({
+    tag: 'Badge / Tag',
+    metaLeft: `${bgs}px · ${bgw} · uppercase`,
+    descText: val('badge-desc'),
+    rowH: 18,
+    specs: [
+      ['Font', bfName],
+      ['Size', bgs+'px'],
+      ['Weight', weightLabel(bgw)],
+      ['Transform', 'uppercase'],
+      ['Padding', '3px 10px'],
+      ['Radius', bgr+'px'],
+      ['Max-width', bgmw>0 ? bgmw+'px' : 'auto'],
+      ['Background', bgbg, bgbg],
+      ['Text', bgc, bgc]
+    ],
+    specimenFn(x, panelY, pw, ph) {
+      const fs = Math.min(parseInt(bgs)*0.29, 9);
+      doc.setFontSize(fs);
+      doc.setFont('helvetica','bold');
+      const btxt = bgtxt.toUpperCase();
+      const textW = doc.getTextWidth(btxt);
+      sf(hex(bgbg)); doc.rect(x, panelY+4, textW+8, 7, 'F');
+      st(hex(bgc));
+      doc.text(btxt, x+4, panelY+9.5);
+    }
+  });
+
+  // Form label
+  const fls = val('formlbl-size'), flw = val('formlbl-weight'), flu = checked('formlbl-upper'), fltxt = val('formlbl-sample');
+  elementRow({
+    tag: 'Form Label',
+    metaLeft: `${fls}px · ${flw}${flu?' · UC':''}`,
+    descText: val('formlbl-desc'),
+    rowH: 18,
+    specs: [
+      ['Tag', '<label>'],
+      ['Font', bfName],
+      ['Size', fls+'px'],
+      ['Weight', weightLabel(flw)],
+      ['Transform', flu ? 'uppercase' : 'none'],
+      ['Color', val('g-color-ink'), val('g-color-ink')]
+    ],
+    specimenFn(x, panelY, pw, ph) {
+      const fs = Math.min(parseInt(fls)*0.29, 10);
+      doc.setFontSize(fs); doc.setFont('helvetica', flw==='600'?'bold':'normal'); st(C.black);
+      doc.text(flu?fltxt.toUpperCase():fltxt, x, panelY+9);
+    }
+  });
+
+  // Footer
+  const fos = val('footer-size'), fow = val('footer-weight'), folh = val('footer-lh'), fotxt = val('footer-sample');
+  elementRow({
+    tag: 'Footer Copy',
+    metaLeft: `${fos}px · ${fow} · LH ${folh}`,
+    descText: val('footer-desc'),
+    rowH: 20,
+    specs: [
+      ['Tag', '<footer>'],
+      ['Font', bfName],
+      ['Size', fos+'px'],
+      ['Weight', weightLabel(fow)],
+      ['Line-height', folh],
+      ['Color', val('g-color-ink'), val('g-color-ink')]
+    ],
+    specimenFn(x, panelY, pw, ph) {
+      const fs = Math.min(parseInt(fos)*0.29, 9);
+      doc.setFontSize(fs); doc.setFont('helvetica','normal'); st(C.mid);
+      const lines = doc.splitTextToSize(fotxt, pw);
+      doc.text(lines.slice(0,2), x, panelY+8);
+    }
+  });
+
+  // ── TYPE SCALE TABLE ───────────────────────────────────────
+  newPage();
+  banner('Type Scale Reference', '—');
+
+  const tableRows = [
+    ['H1 — Page title',        hfName, val('h1-size')+'px', val('h1-mobsize')+'px', val('h1-weight'), val('h1-lh'), checked('h1-upper')?'Yes':'No'],
+    ['H2 — Section title',     hfName, val('h2-size')+'px', val('h2-mobsize')+'px', val('h2-weight'), val('h2-lh'), checked('h2-upper')?'Yes':'No'],
+    ['H3 — Sub-section',       hfName, val('h3-size')+'px', val('h3-mobsize')+'px', val('h3-weight'), val('h3-lh'), checked('h3-upper')?'Yes':'No'],
+    ['H4 — Card title',        hfName, val('h4-size')+'px', val('h4-mobsize')+'px', val('h4-weight'), val('h4-lh'), checked('h4-upper')?'Yes':'No'],
+    ['Body — default',         bfName, val('body-size')+'px', '—', val('body-weight'), val('body-lh'), checked('body-upper')?'Yes':'No'],
+    ['Body small',             bfName, val('bodysm-size')+'px', '—', val('bodysm-weight'), val('bodysm-lh'), '—'],
+    ['Caption / meta',         bfName, val('caption-size')+'px', '—', val('caption-weight'), val('caption-lh'), checked('caption-upper')?'Yes':'No'],
+    ['Anchor / link',          bfName, val('anchor-size')+'px', '—', val('anchor-weight'), val('anchor-lh')||val('body-lh'), checked('anchor-upper')?'Yes':'No'],
+    ['Navigation',             bfName, val('nav-size')+'px', '—', val('nav-weight'), '1.0', checked('nav-upper')?'Yes':'No'],
+    ['Badge / tag',            bfName, val('badge-size')+'px', '—', val('badge-weight'), '1.0', 'Yes'],
+    ['Form label',             bfName, val('formlbl-size')+'px', '—', val('formlbl-weight'), '1.4', checked('formlbl-upper')?'Yes':'No'],
+    ['Footer copy',            bfName, val('footer-size')+'px', '—', val('footer-weight'), val('footer-lh'), '—'],
+  ];
+
+  doc.autoTable({
+    startY: y,
+    margin: { left: M, right: M },
+    head: [['Element', 'Font', 'Desktop', 'Mobile', 'Weight', 'LH', 'UC']],
+    body: tableRows,
+    headStyles: { fillColor: [25,10,45], textColor: C.white, fontSize: 7, fontStyle: 'bold', cellPadding: 3 },
+    bodyStyles: { fontSize: 7, cellPadding: 3, textColor: C.mid },
+    alternateRowStyles: { fillColor: [249,249,248] },
+    tableWidth: CW,
+    columnStyles: {
+      0: { cellWidth: 44 }, 1: { cellWidth: 32 }, 2: { cellWidth: 20 },
+      3: { cellWidth: 20 }, 4: { cellWidth: 20 }, 5: { cellWidth: 14 }, 6: { cellWidth: 14 }
+    }
+  });
+
+  // ── FOOTERS ────────────────────────────────────────────────
+  const total = doc.internal.getNumberOfPages();
+  for(let i=1; i<=total; i++) {
+    doc.setPage(i);
+    // draw gradient bar via two rects
+    sf(C.gold); doc.rect(0, 290, 105, 2, 'F');
+    sf(C.cyan); doc.rect(105, 290, 105, 2, 'F');
+    sd(C.faint); doc.line(M, 287, W-M, 287);
+    st([139,92,246]); doc.setFontSize(6.5); doc.setFont('helvetica','bold');
+    doc.text('APPSDAPPS', M, 292);
+    st(C.light); doc.setFont('helvetica','normal');
+    doc.text('  —  ' + storeName + ' Font Style Guide  —  Internal reference', M+18, 292);
+    doc.text('Page '+i+' of '+total, W-M, 292, {align:'right'});
+  }
+
+  const filename = storeName.toLowerCase().replace(/[^a-z0-9]/g,'-').replace(/-+/g,'-') + '-font-style-guide.pdf';
+  doc.save(filename);
+  showToast('PDF downloaded: ' + filename);
+}
+
+// ══════════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', () => {
+  const loaded = loadFromStorage();
+
+  // Sync all range display values
+  document.querySelectorAll('input[type=range]').forEach(r => {
+    const vid = r.id + '-val';
+    const vel = document.getElementById(vid);
+    if(vel) {
+      if(r.id === 'badge-maxwidth') {
+        vel.textContent = parseInt(r.value) > 0 ? r.value + 'px' : 'Auto';
+      } else {
+        const suffix = vel.textContent.replace(/[\d.]/g,'') || 'px';
+        vel.textContent = r.value + suffix;
+      }
+    }
+  });
+
+  renderButtonBlocks();
+  renderPriceBlocks();
+  updateAll();
+
+  if(!loaded) showToast('Welcome! Configure your type system and hit Download PDF.');
+  else showToast('Settings loaded from last session.');
+});
+</script>
+</body>
+</html>
